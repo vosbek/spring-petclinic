@@ -294,8 +294,7 @@
           </execution>
         </executions>
       </plugin>
-      <!-- Mutation testing. The fence runs it on the classes a change touches (.fence/bin/java-mutation.mjs); it is not
-      bound to the build, so ./mvnw verify does not run it. -->
+      <!-- Mutation testing. It is not bound to the build, so ./mvnw verify does not run it. -->
       <plugin>
         <groupId>org.pitest</groupId>
         <artifactId>pitest-maven</artifactId>

@@ -4,5 +4,3 @@ build
 .git
 .github
 k8s
-docs
-verification

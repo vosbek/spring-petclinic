@@ -1,6 +1,6 @@
 # Deploys Pet Clinic to factory-petclinic.fly.dev after its tests pass, on every push to main.
-# A push to main only happens when a person merges a pull request. FLY_API_TOKEN is a deploy token
-# scoped to the factory-petclinic app only.
+# The deploy job runs in the environment "production", which allows main only and holds FLY_API_TOKEN,
+# a deploy token for the factory-petclinic app.
 name: Deploy to Fly
 
 on:
@@ -28,6 +28,7 @@ jobs:
 
   deploy:
     needs: test
+    environment: production
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
