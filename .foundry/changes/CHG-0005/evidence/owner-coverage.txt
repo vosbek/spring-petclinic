@@ -1,0 +1,71 @@
+# Owner coverage for CHG-0005, at 2026-11-29T18:57:41Z. Node v22.23.4, git version 2.51.0.windows.1.
+# Candidate b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079; 215 files in its tree (git ls-tree -r --name-only). sha256 of its CODEOWNERS:
+41f2a60ab8bad143c1deaf40bdd40bbfefc128464600469a159bad44b9725d44 .github/CODEOWNERS
+
+## The candidate's CODEOWNERS: node codeowners-check.mjs CODEOWNERS tree.txt
+line /.github/workflows/ @vosbek: matches 6 file(s)
+line /.github/CODEOWNERS @vosbek: matches 1 file(s)
+line /.foundry/roles.yaml @vosbek: matches 1 file(s)
+line /.telem/scope.yaml @vosbek: matches 1 file(s)
+  .foundry/roles.yaml: @vosbek
+  .github/CODEOWNERS: @vosbek
+  .github/workflows/deploy-and-test-cluster.yml: @vosbek
+  .github/workflows/deploy.yml: @vosbek
+  .github/workflows/foundry.yml: @vosbek
+  .github/workflows/gradle-build.yml: @vosbek
+  .github/workflows/maven-build.yml: @vosbek
+  .github/workflows/preview.yml: @vosbek
+  .telem/scope.yaml: @vosbek
+files: 215; under a protected path: 9; other files: 206
+PASS codeowners-check: 4 lines, each matching, every protected file owned by @vosbek alone, no other file owned
+# exit: 0
+
+## Negative control: the line for /.telem/scope.yaml left out
+< /.telem/scope.yaml @vosbek
+line /.github/workflows/ @vosbek: matches 6 file(s)
+line /.github/CODEOWNERS @vosbek: matches 1 file(s)
+line /.foundry/roles.yaml @vosbek: matches 1 file(s)
+files: 215; under a protected path: 9; other files: 206
+FAIL (1) the lines are [/.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek], expected [/.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek]
+FAIL (3) .telem/scope.yaml is protected and owned by nobody
+FAIL codeowners-check: 2 finding(s)
+# exit: 1
+
+## Negative control: roles.yaml misspelt as roles.yml
+< /.foundry/roles.yaml @vosbek
+> /.foundry/roles.yml @vosbek
+line /.github/workflows/ @vosbek: matches 6 file(s)
+line /.github/CODEOWNERS @vosbek: matches 1 file(s)
+line /.foundry/roles.yml @vosbek: matches 0 file(s)
+line /.telem/scope.yaml @vosbek: matches 1 file(s)
+files: 215; under a protected path: 9; other files: 206
+FAIL (1) the lines are [/.foundry/roles.yml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek], expected [/.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek]
+FAIL (2) /.foundry/roles.yml matches no file
+FAIL (3) .foundry/roles.yaml is protected and owned by nobody
+FAIL codeowners-check: 3 finding(s)
+# exit: 1
+
+## Negative control: a later line that gives .github/ to the App
+> /.github/ @foundry-builder-vosbek
+line /.github/workflows/ @vosbek: matches 6 file(s)
+line /.github/CODEOWNERS @vosbek: matches 1 file(s)
+line /.foundry/roles.yaml @vosbek: matches 1 file(s)
+line /.telem/scope.yaml @vosbek: matches 1 file(s)
+line /.github/ @foundry-builder-vosbek: matches 8 file(s)
+files: 215; under a protected path: 9; other files: 206
+FAIL (1) the lines are [/.foundry/roles.yaml @vosbek; /.github/ @foundry-builder-vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek], expected [/.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek]
+FAIL (3) .github/CODEOWNERS is protected and owned by @foundry-builder-vosbek
+FAIL (4) .github/dco.yml is not protected and owned by @foundry-builder-vosbek
+FAIL (3) .github/workflows/deploy-and-test-cluster.yml is protected and owned by @foundry-builder-vosbek
+FAIL (3) .github/workflows/deploy.yml is protected and owned by @foundry-builder-vosbek
+FAIL (3) .github/workflows/foundry.yml is protected and owned by @foundry-builder-vosbek
+FAIL (3) .github/workflows/gradle-build.yml is protected and owned by @foundry-builder-vosbek
+FAIL (3) .github/workflows/maven-build.yml is protected and owned by @foundry-builder-vosbek
+FAIL (3) .github/workflows/preview.yml is protected and owned by @foundry-builder-vosbek
+FAIL codeowners-check: 9 finding(s)
+# exit: 1
+
+## Negative control: a wildcard line, a form the script does not implement
+> * @vosbek
+BLOCKED codeowners-check: pattern * is a form this script does not implement
+# exit: 2
