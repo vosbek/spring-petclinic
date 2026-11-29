@@ -108,4 +108,10 @@ watch:
     window: The next such pull request
     owner: Jo
 decision:
-  state: pending
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T19:03:54Z
+  over_sha256: 2c9f31ed8cc3589f0ecad4fc8795543426294eda05833d87dbd0c95403751637
+  reason: Preview healthy at the candidate, the owner page the same bytes as production; rollback rehearsed in 53 seconds;
+    the release adds the code owners file and changes nothing the app does.
