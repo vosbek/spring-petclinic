@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      FOUNDRY_COMMIT: e0ddb8310a67699b3b35c01828f628fff64a5d1e
+      FOUNDRY_COMMIT: 4a2c8979293777cbb1a3a23f8afb6466bf5e5136
     steps:
       - name: Check out Foundry at the pinned commit
         uses: actions/checkout@v4
