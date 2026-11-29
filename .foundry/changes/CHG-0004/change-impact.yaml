@@ -105,4 +105,10 @@ watch:
     window: The next pull request
     owner: Jo
 decision:
-  state: pending
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T04:54:26Z
+  over_sha256: 0073e5e3353d36718b7dd8bbe4d254b2af1e9bbb0b4aea42be24b76e83644ef3
+  reason: Preview healthy at the candidate, the owner page the same bytes as production; rollback rehearsed in 48 seconds;
+    the release changes the job's pin and nothing the app does.
