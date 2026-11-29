@@ -1,0 +1,18 @@
+# smoke check of the preview, candidate abced1b4c073c0400212ec203ff5df61cd7d02c4, at 2026-11-29T01:27:43Z
+# GET https://factory-petclinic-chg-0001.fly.dev/actuator/health
+{"groups":["liveness","readiness"],"status":"UP"}
+# http 200
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1
+# http 200, 4231 bytes
+# the Age lines on the page:
+111:          <dt>Age</dt>
+112-          <dd>16 years</dd>
+# Leo shows 16 years: yes
+# exit: 0
+
+# smoke check of the preview after the refused release, at 2026-11-29T01:34:29Z
+{"groups":["liveness","readiness"],"status":"UP"} http 200
+# /owners/1 http 200
+<dt>Age</dt>
+<dd>16 years</dd>
+# exit: 0

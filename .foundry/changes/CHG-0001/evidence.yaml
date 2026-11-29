@@ -1,0 +1,157 @@
+schema: foundry.evidence/v0
+change_id: CHG-0001
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 9bc30d93fac6000e1e28c4f252c70bb9101e0d34
+author:
+  name: Foundry builder, as checker, from the fork's CI runs and the preview
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T01:35:01Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0001/intent.yaml
+    revision: 2
+    sha256: 4122a1213836dc1fd50ae931a2bc7552bdbed65737210ca45f6b9c5a71dc7771
+  - record: codebase-map
+    path: .foundry/changes/CHG-0001/codebase-map.yaml
+    revision: 1
+    sha256: 23c13993c7942c9d4e817933d69cd4a1281ec7fa1e17cd3b89d6cd4dcdf5a722
+  - record: build-record
+    path: .foundry/changes/CHG-0001/build-record.yaml
+    revision: 2
+    sha256: 3dabe48c3d661d9c021458ea76042841df66ce4627fbd064b7ae91b89d2dcece
+candidate_commit: abced1b4c073c0400212ec203ff5df61cd7d02c4
+runner:
+  identity: "GitHub Actions in the fork: Java CI with Maven, run 46211152447, on the head c8afe75, whose code is the candidate's"
+  isolation: remote
+  oracle_sha256: b99f0289c84aaa6d3fb1503ea9fdf8472171fe6e65dbb25f1cc9b820764c83f6
+layers:
+  - id: compile
+    name: Compile and style
+    proves: The code compiles, and meets spring-javaformat and the checkstyle rules.
+    does_not_prove: That any behaviour is right.
+    stage: pull-request
+    tool: Maven
+    command: ./mvnw -B verify
+    status: passed
+    duration_s: 58.1
+    requirements: []
+    artifacts:
+      - path: .foundry/changes/CHG-0001/evidence/maven-ci.txt
+        sha256: 551695b7759c8add15385abefd25e7989e94a6602e9318a97de44b4876c25176
+  - id: unit
+    name: Unit tests
+    proves: The age method at the three boundaries of AC-01 to AC-03; every bundle has the age keys (AC-04).
+    does_not_prove: That the page shows the age. The preview smoke check does that.
+    stage: pull-request
+    tool: JUnit
+    command: ./mvnw -B verify
+    status: passed
+    counts:
+      tests: 100
+      new: 4
+      failed: 0
+    duration_s: 58.1
+    requirements:
+      - AC-01
+      - AC-02
+      - AC-03
+      - AC-04
+    negative_control:
+      what: "Run by the builder on its machine: the months branch removed (PetAgeTests fails AC-02), and the age keys removed
+        from messages_de.properties (I18nPropertiesSyncTest fails)"
+      status: failed-as-expected
+    artifacts:
+      - path: .foundry/changes/CHG-0001/evidence/maven-ci.txt
+        sha256: 551695b7759c8add15385abefd25e7989e94a6602e9318a97de44b4876c25176
+      - path: .foundry/changes/CHG-0001/evidence/negative-controls.txt
+        sha256: c8669b2be3c91a5a134433299642b917258e56d650434faec58aff0e906579e0
+  - id: mutation
+    name: Mutation on changed classes
+    proves: The tests notice when the changed lines are broken.
+    does_not_prove: Anything about unchanged code.
+    stage: pull-request
+    status: not-run
+    reason: PIT is not set up in the fork. Two hand-made mutants were run instead; see the unit layer's negative control.
+  - id: preview-smoke
+    name: Preview smoke check
+    proves: The deployed candidate shows Leo's age, 16 years, on the real owner page, and health is UP.
+    does_not_prove: Behaviour under load, or with other data and other languages.
+    stage: before-release
+    tool: curl and a headless browser screenshot
+    command: GET /actuator/health and /owners/1 on factory-petclinic-chg-0001.fly.dev
+    status: passed
+    counts:
+      checks: 2
+      failed: 0
+    requirements:
+      - AC-01
+    artifacts:
+      - path: .foundry/changes/CHG-0001/evidence/preview-smoke.txt
+        sha256: a372b595d38c8be7745f1c1f233e92e4b83aa74514de2113aeff5efb00758ec5
+  - id: flow
+    name: Flow test, Spring harness
+    proves: A whole request through the controller with faked input and output.
+    does_not_prove: ""
+    stage: pull-request
+    status: not-run
+    reason: The Spring flow harness is built at M4.
+  - id: postgres
+    name: PostgreSQL integration
+    proves: The app starts and serves against a real PostgreSQL and MySQL, in containers.
+    does_not_prove: Anything about the production database. Production runs on in-memory H2.
+    stage: pull-request
+    tool: JUnit with Testcontainers
+    command: ./mvnw -B verify
+    status: passed
+    counts:
+      tests: 4
+      failed: 0
+    requirements:
+      - INV-01
+    artifacts:
+      - path: .foundry/changes/CHG-0001/evidence/maven-ci.txt
+        sha256: 551695b7759c8add15385abefd25e7989e94a6602e9318a97de44b4876c25176
+  - id: contract
+    name: Interface contract
+    proves: Consumers of an interface still get what they were promised.
+    does_not_prove: ""
+    stage: pull-request
+    status: not-applicable
+    reason: No service interface is changed.
+requirement_matrix:
+  - id: AC-01
+    layers:
+      - unit
+      - preview-smoke
+    status: proven
+  - id: AC-02
+    layers:
+      - unit
+    status: proven
+  - id: AC-03
+    layers:
+      - unit
+    status: proven
+  - id: AC-04
+    layers:
+      - unit
+    status: proven
+  - id: INV-01
+    layers:
+      - postgres
+    status: proven
+gaps:
+  - No flow test drives the owner page through the controller.
+  - No mutation tool ran. The two negative controls were run by the builder, not by CI.
+  - INV-01 is shown by the diff touching nothing under src/main/resources/db/ and the database tests passing, not by a
+    schema diff tool.
+decision:
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T01:35:11Z
+  over_sha256: 21113864b91ced4cf150baeb1164e6030af9cb360d1663a740afcfb20596a8b7
+  reason: "Gaps accepted: no flow test and no mutation tool at M1; the negative controls ran by hand."

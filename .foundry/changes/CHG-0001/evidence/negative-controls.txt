@@ -1,0 +1,29 @@
+# Negative control 1: the age is whole years even under one year (the months branch removed). Expected: PetAgeTests fails on AC-02.
+ src/main/java/org/springframework/samples/petclinic/owner/Pet.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-		return Period.ofMonths(age.getMonths());
++		return Period.ofYears(age.getYears());
+# command: ./mvnw -B -Dspring-javaformat.skip=true test -Dtest=PetAgeTests,I18nPropertiesSyncTest   at 2026-11-29T01:33:39Z
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.215 s <<< FAILURE! -- in org.springframework.samples.petclinic.owner.PetAgeTests
+[ERROR] org.springframework.samples.petclinic.owner.PetAgeTests.ageIsMonthsUnderOneYear -- Time elapsed: 0.027 s <<< FAILURE!
+expected: P8M
+ but was: P0D
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in org.springframework.samples.petclinic.system.I18nPropertiesSyncTest
+expected: P8M
+ but was: P0D
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+# exit: 1  seconds: 13
+
+# Negative control 2: the age keys removed from one bundle, messages_de.properties. Expected: I18nPropertiesSyncTest fails.
+ src/main/resources/messages/messages_de.properties | 3 ---
+ 1 file changed, 3 deletions(-)
+# command: ./mvnw -B -Dspring-javaformat.skip=true test -Dtest=PetAgeTests,I18nPropertiesSyncTest   at 2026-11-29T01:33:59Z
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.199 s -- in org.springframework.samples.petclinic.owner.PetAgeTests
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.071 s <<< FAILURE! -- in org.springframework.samples.petclinic.system.I18nPropertiesSyncTest
+Missing keys in messages_de.properties:
+Missing keys in messages_de.properties:
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+# exit: 1  seconds: 12
+0
