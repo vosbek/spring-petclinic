@@ -1,0 +1,57 @@
+schema: foundry.build-record/v0
+change_id: CHG-0004
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: fe844276e88dab5112cd2257bb0c670da55b4f55
+created_at: 2026-11-29T04:47:47Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0004/intent.yaml
+    revision: 1
+    sha256: 2117c550ee0582a70063723e54120ab7f92be20050ac0a1b99c5b31a97eb2bee
+  - record: codebase-map
+    path: .foundry/changes/CHG-0004/codebase-map.yaml
+    revision: 1
+    sha256: 154bd2f2c31ba809c8cd568e306978efa39f301a16f514581450624eccd2c2e9
+author:
+  name: Foundry builder, for the persona Jo
+  kind: agent
+  harness: Claude Code
+harness:
+  name: Claude Code
+  version: not recorded
+  model: claude-opus-5-5, a fork of the Foundry builder session
+playbook:
+  id: pin-move, by hand
+  version: 0.0.0
+workspace:
+  kind: worktree
+  isolation: trusted-local
+attempts:
+  - n: 1
+    started_at: 2026-11-29T04:47:35Z
+    ended_at: 2026-11-29T04:47:35Z
+    outcome: candidate
+    commit: d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939
+    note: One line edited by the builder with sed and committed as Jo. No agent session under the Foundry hooks, so no hook
+      events. The diff is the value of FOUNDRY_COMMIT and nothing else.
+hook_events: []
+candidate:
+  commit: d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939
+  branch: foundry/CHG-0004
+  out_of_scope: []
+  files_changed:
+    - path: .github/workflows/foundry.yml
+      insertions: 1
+      deletions: 1
+egress: []
+limitations:
+  - "No agent session: the change is one line made by hand. The build record names no hook events for that reason."
+decision:
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T04:47:59Z
+  over_sha256: 2e5bba78a147d1ab3ebddb148da0b936265143ad4297cd8d184df18c19aab4fc
+  reason: One line, the value of FOUNDRY_COMMIT; the candidate's diff outside .foundry/ is that line alone.

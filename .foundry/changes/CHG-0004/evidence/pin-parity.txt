@@ -1,0 +1,29 @@
+# Pin parity for CHG-0004, at 2026-11-29T04:44:26Z. Node v22.23.4, git version 2.51.0.windows.1.
+# Old pin bfe186730f47759c4a2c9bb97033698e97826b00, new pin e0ddb8310a67699b3b35c01828f628fff64a5d1e. Each is a detached worktree of vosbek/foundry; node_modules is the same lock file (no difference between the pins).
+# Command, run in the target: node <foundry>/packages/foundry/src/cli.ts chain verify --change <id> --base <base> --require all
+
+## (a) pull request #27, CHG-0002, as it was merged, Foundry at the old pin bfe1867. Target at 2f2dac42107e2d0333237ca85ca21706771dfc9c, base 91f728bfeb9908174ab31d676c12d02049897025
+PASS chain verify: CHG-0002, 5 records, 5 decisions (5 by a persona), candidate 1a9c58601a06
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 0
+
+## (a) pull request #27, CHG-0002, as it was merged, Foundry at the new pin e0ddb83. Target at 2f2dac42107e2d0333237ca85ca21706771dfc9c, base 91f728bfeb9908174ab31d676c12d02049897025
+PASS chain verify: CHG-0002, 5 records, 5 decisions (5 by a persona), candidate 1a9c58601a06
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 0
+
+## (b) pull request #28, CHG-0003, the broken case of M1-T3, Foundry at the old pin bfe1867. Target at f639cb3b9fe6e57c6120056e3faa5cc7f4bd8d39, base fe844276e88dab5112cd2257bb0c670da55b4f55
+FAIL  chain.present  change-impact  is missing
+FAIL  chain.decision-current  evidence  has no GO decision
+FAIL  evidence.telem  evidence  src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java is behaviour under .telem/scope.yaml, and the evidence has no telem layer
+FAIL chain verify: CHG-0003, 4 records, 3 decisions (3 by a persona), candidate c8d266a96aa4, 3 problem(s)
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 1
+
+## (b) pull request #28, CHG-0003, the broken case of M1-T3, Foundry at the new pin e0ddb83. Target at f639cb3b9fe6e57c6120056e3faa5cc7f4bd8d39, base fe844276e88dab5112cd2257bb0c670da55b4f55
+FAIL  chain.present  change-impact  is missing
+FAIL  chain.decision-current  evidence  has no GO decision
+FAIL  evidence.telem  evidence  src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java is behaviour under .telem/scope.yaml, and the evidence has no telem layer
+FAIL chain verify: CHG-0003, 4 records, 3 decisions (3 by a persona), candidate c8d266a96aa4, 3 problem(s)
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 1

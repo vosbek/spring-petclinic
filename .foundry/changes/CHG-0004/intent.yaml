@@ -1,0 +1,65 @@
+schema: foundry.intent/v0
+change_id: CHG-0004
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: fe844276e88dab5112cd2257bb0c670da55b4f55
+created_at: 2026-11-29T04:46:15Z
+reads: []
+author:
+  name: Foundry builder, for the persona Rosa
+  kind: agent
+  harness: Claude Code
+title: Move the Foundry pin of the required job to e0ddb83, which repairs three ways round rule evidence.telem
+problem: "The fork's required job, foundry chain verify, runs Foundry at bfe1867. Foundry e0ddb83 repaired ten findings
+  of the unit 9 interrogate; three are in rule evidence.telem as this job runs it: a scope entry without a trailing
+  slash matched nothing, a scope file that is not valid YAML crashed with exit 1 in place of exit 2, and a scope file
+  listed on the base that Git cannot read counted as not adopted. The owner accepted moving the fork onto the fixed
+  commit: \"thats been approved. accept all recommendations\", relayed by the coordinator on 2026-11-29."
+sources:
+  - kind: conversation
+    ref: .foundry/changes/CHG-0004/sources/ticket.md
+    sha256: a08ed72eadfb76a53c3a5bd3535afd90b26005a0fd455fb72b45ddf6adf524cb
+    summary: The owner's words as relayed, the accepted item, and the three findings that touch the fork's job.
+playback:
+  text: "One line changes: FOUNDRY_COMMIT in .github/workflows/foundry.yml goes from bfe1867 to e0ddb83, both written in
+    full. Nothing else outside .foundry/ changes, and the application is the same code. After the merge, every pull
+    request is checked by Foundry e0ddb83. Because the job runs as main defines it, this pull request is itself still
+    checked at bfe1867; the new pin is shown working on the fork's own history before the merge."
+  written_by:
+    name: Foundry builder, a Claude Code session
+    kind: agent
+    harness: Claude Code
+  status: confirmed
+  confirmed_by: Rosa
+  confirmed_at: 2026-11-29T04:46:15Z
+  corrections: []
+requirements:
+  - id: REQ-01
+    text: The required job runs Foundry at e0ddb8310a67699b3b35c01828f628fff64a5d1e, named in full.
+    acceptance:
+      - id: AC-01
+        given: the fork's history, pull request #27 (CHG-0002, passed) and pull request #28 (CHG-0003, refused)
+        when: foundry chain verify --require all runs at the old pin and at the new pin
+        then: both pins give the same exit code on each, 0 for #27 and 1 with rule evidence.telem for #28
+      - id: AC-02
+        given: a scope entry without a trailing slash, and a scope file that is not valid YAML
+        when: foundry chain verify runs at the new pin
+        then: the first refuses a behaviour change with no telem layer (exit 1, evidence.telem), the second is BLOCKED (exit 2)
+invariants:
+  - id: INV-01
+    text: The application is unchanged. Nothing outside .foundry/ changes except the one line of foundry.yml.
+  - id: INV-02
+    text: The job's other steps, its triggers and its permissions are unchanged.
+non_goals:
+  - The machine paths in CHG-0002's build record. Rule oracle.read-only refuses a change to another change's records.
+  - Any change to .telem/scope.yaml, .foundry/roles.yaml or the ruleset.
+open_questions: []
+decision:
+  state: go
+  by: Rosa
+  role: Requester (persona)
+  at: 2026-11-29T04:46:41Z
+  over_sha256: 2117c550ee0582a70063723e54120ab7f92be20050ac0a1b99c5b31a97eb2bee
+  reason: The owner accepted moving the fork onto the fixed Foundry commit; the playback says one line changes and how the
+    new pin is shown working.

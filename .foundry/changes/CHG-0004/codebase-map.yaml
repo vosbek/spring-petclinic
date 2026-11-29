@@ -1,0 +1,66 @@
+schema: foundry.codebase-map/v0
+change_id: CHG-0004
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: fe844276e88dab5112cd2257bb0c670da55b4f55
+created_at: 2026-11-29T04:47:00Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0004/intent.yaml
+    revision: 1
+    sha256: 2117c550ee0582a70063723e54120ab7f92be20050ac0a1b99c5b31a97eb2bee
+author:
+  name: Foundry builder, for the persona Jo
+  kind: agent
+  harness: Claude Code
+snapshot:
+  commit: fe844276e88dab5112cd2257bb0c670da55b4f55
+  methods:
+    - git
+    - search
+    - manual
+areas:
+  - id: ci
+    name: GitHub Actions workflows
+    paths:
+      - .github/workflows/
+    summary: Seven files under .github/. foundry.yml is the required job, foundry chain verify; it runs on
+      pull_request_target, so the job a pull request gets is the one on main.
+    provenance: observed
+touches:
+  - path: .github/workflows/foundry.yml
+    change: modify
+    why: The value of FOUNDRY_COMMIT, from bfe186730f47759c4a2c9bb97033698e97826b00 to
+      e0ddb8310a67699b3b35c01828f628fff64a5d1e. No other line.
+    requirements:
+      - REQ-01
+    provenance: observed
+dependents:
+  - path: "GitHub ruleset 28316352, 'Foundry: chain verify is required on main'"
+    relation: Requires the status check named "foundry chain verify", which is the job's name. The name is unchanged.
+    provenance: observed
+  - path: .telem/scope.yaml
+    relation: Read from the base by rule evidence.telem at the pinned commit. Its three entries end in "/" and parse at both
+      pins.
+    provenance: observed
+  - path: .foundry/roles.yaml
+    relation: Read from the base by the job at the pinned commit; its format is the same at both pins.
+    provenance: observed
+existing_tests: []
+unknowns:
+  - text: Whether the new pin behaves the same on GitHub's runner as on the builder's machine before the first pull request
+      after the merge.
+    why: The job runs as main defines it, so this pull request is checked at the old pin. The new pin is run locally on the
+      fork's own history; the first pull request after the merge is its first run on GitHub.
+coverage:
+  files_total: 7
+  files_scanned: 7
+  not_scanned: []
+decision:
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T04:47:35Z
+  over_sha256: 154bd2f2c31ba809c8cd568e306978efa39f301a16f514581450624eccd2c2e9
+  reason: One line of one workflow file; the ruleset's check name and the files the job reads are unchanged.
