@@ -1,0 +1,161 @@
+schema: foundry.evidence/v0
+change_id: CHG-0004
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: fe844276e88dab5112cd2257bb0c670da55b4f55
+author:
+  name: Foundry builder, as checker Pat, from runs of Foundry at both pins on local clones of the fork, the diff and the
+    preview
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T04:53:30Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0004/intent.yaml
+    revision: 1
+    sha256: 2117c550ee0582a70063723e54120ab7f92be20050ac0a1b99c5b31a97eb2bee
+  - record: codebase-map
+    path: .foundry/changes/CHG-0004/codebase-map.yaml
+    revision: 1
+    sha256: 154bd2f2c31ba809c8cd568e306978efa39f301a16f514581450624eccd2c2e9
+  - record: build-record
+    path: .foundry/changes/CHG-0004/build-record.yaml
+    revision: 1
+    sha256: 2e5bba78a147d1ab3ebddb148da0b936265143ad4297cd8d184df18c19aab4fc
+candidate_commit: d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939
+runner:
+  identity: "The builder's machine: Foundry bfe1867 and e0ddb83 in two detached worktrees with the same lock file, Node
+    v22.23.4, git 2.51.0, on local clones of the fork. The preview deploys ran on GitHub Actions in the fork, workflow
+    Preview"
+  isolation: trusted-local
+layers:
+  - id: pin-parity
+    name: The same verdicts at both pins on the fork's own history
+    proves: "foundry chain verify --require all gives the same result at bfe1867 and at e0ddb83 on pull request #27
+      (CHG-0002 as merged, base 91f728b): exit 0 at both; and on pull request #28 (CHG-0003, the broken case of M1-T3,
+      base fe84427): exit 1 at both, with the same three findings, rule evidence.telem among them."
+    does_not_prove: That the new pin runs the same on GitHub's runner. This pull request is checked at the old pin, because
+      the job runs as main defines it.
+    stage: pull-request
+    tool: foundry chain verify
+    command: node <foundry at the pin>/packages/foundry/src/cli.ts chain verify --change <id> --base <base> --require all,
+      in the head of each pull request
+    status: passed
+    counts:
+      runs: 4
+      verdicts_differing: 0
+    requirements:
+      - AC-01
+    negative_control:
+      what: Pull request
+      status: failed-as-expected
+    artifacts:
+      - path: .foundry/changes/CHG-0004/evidence/pin-parity.txt
+        sha256: 16d6b0649989b25034e0696b006fd4348f8fca7011efd55214ddd381a31b2f5b
+  - id: repairs
+    name: The repaired findings 1 and 2, at both pins
+    proves: On a throwaway clone of the fork whose base writes the owner entry of .telem/scope.yaml without its trailing
+      slash, a one-line change to OwnerController.java with no telem layer passes at bfe1867 (exit 0, finding 1) and is
+      refused at e0ddb83 (exit 1, evidence.telem). With a base whose scope file is not valid YAML, bfe1867 crashes with
+      YAMLParseError (exit 1, finding 2) and e0ddb83 is BLOCKED (exit 2).
+    does_not_prove: Finding 3, a scope file listed on the base whose blob Git cannot read. It needs a damaged object store
+      and is shown only by Foundry's package tests at e0ddb83.
+    stage: pull-request
+    tool: foundry chain verify
+    command: bash pin-repairs.sh, the builder's script; its commands and outputs are in the artifact
+    status: passed
+    counts:
+      cases: 2
+      repaired: 2
+    requirements:
+      - AC-02
+    negative_control:
+      what: The same two inputs at the old pin give exit 0 on the behaviour change and an uncaught YAMLParseError, as the
+        findings say. The case tells the two pins apart.
+      status: failed-as-expected
+    artifacts:
+      - path: .foundry/changes/CHG-0004/evidence/pin-repairs.txt
+        sha256: 59b009f3f8d83e11a730a72b6f050aa985378d713f6b7352c02e2ed8ff68ff89
+  - id: diff
+    name: The diff outside .foundry/
+    proves: One line changes, the value of FOUNDRY_COMMIT in .github/workflows/foundry.yml. Nothing under src/, no build
+      file, Dockerfile or fly.toml, and no other line of any workflow.
+    does_not_prove: Anything about behaviour.
+    stage: pull-request
+    tool: git
+    command: git diff fe84427 d2af18d -- . ':(exclude).foundry'; git diff --quiet fe84427 d2af18d -- src pom.xml
+      build.gradle Dockerfile fly.toml
+    status: passed
+    requirements:
+      - INV-01
+      - INV-02
+    artifacts:
+      - path: .foundry/changes/CHG-0004/evidence/scope-and-diff.txt
+        sha256: 895112741840afbb20cc2982293acfdc101d7687e7652198f6f45dda69800eac
+  - id: telem
+    name: Telem flows
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-applicable
+    reason: .telem/scope.yaml on the base lists three folders under src/. The change touches only .github/workflows/, so
+      rule evidence.telem asks for no telem layer (scope-and-diff.txt).
+  - id: compile
+    name: Compile and unit tests
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-run
+    reason: No application code changes (layer diff). The builder ran no build for this record. The fork's Maven and Gradle
+      workflows run on the pull request, and the deploy workflow runs ./mvnw -B verify before production.
+  - id: preview-smoke
+    name: Preview smoke check
+    proves: "The candidate's commit, deployed to the preview app by the fork's Preview workflow, is healthy: health UP,
+      FM_COMMIT the candidate, the owner page in English and German shows Leo at 16 years, and its /owners/1 is the same
+      bytes as production's at the base (INV-01)."
+    does_not_prove: Anything about production.
+    stage: before-release
+    tool: curl and fly
+    command: pin-smoke.sh, the builder's script; its commands and outputs are in the artifact
+    status: passed
+    counts:
+      checks: 5
+      failed: 0
+    requirements:
+      - INV-01
+    artifacts:
+      - path: .foundry/changes/CHG-0004/evidence/preview-smoke.txt
+        sha256: 2ab8a79e04b75e6a65d855ea02c45eab4d0b1839521643688a31a6aa70bf8419
+  - id: github-run
+    name: The new pin's first run on GitHub
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: after-merge
+    status: not-run
+    reason: The job runs as main defines it, so the first run of e0ddb83 on GitHub is the first pull request after this one
+      merges.
+requirement_matrix:
+  - id: AC-01
+    layers:
+      - pin-parity
+    status: proven
+  - id: AC-02
+    layers:
+      - repairs
+    status: proven
+  - id: INV-01
+    layers:
+      - diff
+      - preview-smoke
+    status: proven
+  - id: INV-02
+    layers:
+      - diff
+    status: proven
+gaps:
+  - The new pin has not run on GitHub's runner. The first pull request after the merge is its first run there.
+  - Finding 3 (an unreadable scope blob) is not shown on the fork; Foundry's package tests at e0ddb83 cover it.
+  - The machine paths in CHG-0002's build record are out of scope here (intent non_goals).
+decision:
+  state: pending

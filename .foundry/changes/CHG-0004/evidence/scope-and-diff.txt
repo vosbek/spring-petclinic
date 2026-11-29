@@ -1,0 +1,35 @@
+# Scope and diff of CHG-0004, at 2026-11-29T04:48:44Z. git version 2.51.0.windows.1.
+
+$ git show fe84427:.telem/scope.yaml
+# Telem adoption for this repository. Foundry's rule evidence.telem reads this file from the base branch:
+# a change to a path under one of these prefixes needs a passed telem layer in its evidence record.
+# Based on the Telem methodology (https://github.com/omervk/telem). Change it only through a reviewed change.
+behaviour:
+  - src/main/java/org/springframework/samples/petclinic/owner/
+  - src/main/resources/templates/owners/
+  - src/main/resources/messages/
+
+# The entries are under src/; none is .github/ or a parent of it, so rule evidence.telem asks nothing of this change.
+
+$ git diff --stat fe84427 d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939 -- . ":(exclude).foundry"
+ .github/workflows/foundry.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git diff fe84427 d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939 -- . ":(exclude).foundry"
+diff --git a/.github/workflows/foundry.yml b/.github/workflows/foundry.yml
+index 93ef7fc..f045a7e 100644
+--- a/.github/workflows/foundry.yml
++++ b/.github/workflows/foundry.yml
+@@ -17,7 +17,7 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 10
+     env:
+-      FOUNDRY_COMMIT: bfe186730f47759c4a2c9bb97033698e97826b00
++      FOUNDRY_COMMIT: e0ddb8310a67699b3b35c01828f628fff64a5d1e
+     steps:
+       - name: Check out Foundry at the pinned commit
+         uses: actions/checkout@v4
+
+# INV-01 and INV-02: one line, the value of FOUNDRY_COMMIT. No file under src/, no build file, no other workflow line.
+$ git diff --quiet fe84427 d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939 -- src pom.xml build.gradle Dockerfile fly.toml
+# exit: 0 (0 means no difference)

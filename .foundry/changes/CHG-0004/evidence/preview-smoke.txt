@@ -1,0 +1,53 @@
+# candidate smoke check of the preview, expecting d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939, at 2026-11-29T04:50:57Z
+# GET https://factory-petclinic-chg-0001.fly.dev/actuator/health
+{"groups":["liveness","readiness"],"status":"UP"}
+# http 200
+# fly config show -a factory-petclinic-chg-0001 | grep FM_COMMIT
+    "FM_COMMIT": "d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939"
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1
+# http 200, 4231 bytes
+111:          <dt>Age</dt>
+112-          <dd>16 years</dd>
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1?lang=de
+# http 200
+111:          <dt>Alter</dt>
+112-          <dd>16 Jahre</dd>
+# INV-01: the preview's /owners/1 against production's (fe84427), read now
+014f702a4b0337173f858e40945afc0debfb40a475529f6cedd666498b056288 *owners-1-preview-candidate.html
+014f702a4b0337173f858e40945afc0debfb40a475529f6cedd666498b056288 *owners-1-production-now.html
+# cmp exit: 0 (0 means the same bytes)
+# checks failed: 0 of 5
+
+# Rollback rehearsal on the preview (full output: Foundry evidence/M1/pin/preview/preview-rollback.txt)
+# kind: rollback
+# app: factory-petclinic-chg-0001
+# from: v2, candidate d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939, image deployment-01M8JT70V1Z1F5193WABHH2JFM
+# to: the image of v1, base fe844276e88dab5112cd2257bb0c670da55b4f55
+# command: fly deploy --app factory-petclinic-chg-0001 --image registry.fly.io/factory-petclinic-chg-0001:deployment-01M8JT4CJFK7S0MYYYFC203KE4 --env FM_COMMIT=fe844276e88dab5112cd2257bb0c670da55b4f55
+# started: 2026-11-29T04:51:34Z
+# deploy exit: 0
+# health UP at 2026-11-29T04:52:22Z, 48 s after the rollback started
+# Age lines on /owners/1 after the rollback: 1
+# the candidate's image again, at 2026-11-29T04:52:23Z
+# command: fly deploy --app factory-petclinic-chg-0001 --image registry.fly.io/factory-petclinic-chg-0001:deployment-01M8JT70V1Z1F5193WABHH2JFM --env FM_COMMIT=d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939
+# deploy exit: 0
+
+# final smoke check of the preview, expecting d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939, at 2026-11-29T04:53:09Z
+# GET https://factory-petclinic-chg-0001.fly.dev/actuator/health
+{"groups":["liveness","readiness"],"status":"UP"}
+# http 200
+# fly config show -a factory-petclinic-chg-0001 | grep FM_COMMIT
+    "FM_COMMIT": "d2af18d0e06d213c1b5c5bd587bd6d64c2cfb939"
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1
+# http 200, 4231 bytes
+111:          <dt>Age</dt>
+112-          <dd>16 years</dd>
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1?lang=de
+# http 200
+111:          <dt>Alter</dt>
+112-          <dd>16 Jahre</dd>
+# INV-01: the preview's /owners/1 against production's (fe84427), read now
+014f702a4b0337173f858e40945afc0debfb40a475529f6cedd666498b056288 *owners-1-preview-final.html
+014f702a4b0337173f858e40945afc0debfb40a475529f6cedd666498b056288 *owners-1-production-now.html
+# cmp exit: 0 (0 means the same bytes)
+# checks failed: 0 of 5

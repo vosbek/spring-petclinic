@@ -1,0 +1,43 @@
+# The repairs at the two pins, at 2026-11-29T04:45:49Z, on a throwaway local clone of the fork. Node v22.23.4.
+# Base 'main' is fe84427 plus one commit, aece160d7bdc073d3be7ca50bb302461918dc935, that writes the owner entry of .telem/scope.yaml without its trailing slash:
+  - src/main/java/org/springframework/samples/petclinic/owner
+# Change CHG-9001: CHG-0003's records (the broken case of M1-T3) copied, renamed and re-decided on that base; candidate dc27db4acda2c7c935faf14fdbf28adcee14732e,
+# one comment line in OwnerController.java; evidence with no telem layer, decision pending. Persona decisions made with the new pin.
+# Verify without --require all, so the chain stops at the evidence record as CHG-0003 did; the only rule in question is evidence.telem.
+
+## Finding 1, old pin bfe1867: node <old>/cli.ts chain verify --change CHG-9001 --base main
+PASS chain verify: CHG-9001, 4 records, 3 decisions (3 by a persona), candidate dc27db4acda2
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 0
+
+## Finding 1, new pin e0ddb83: the same command
+FAIL  evidence.telem  evidence  src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java is behaviour under .telem/scope.yaml, and the evidence has no telem layer
+FAIL chain verify: CHG-9001, 4 records, 3 decisions (3 by a persona), candidate dc27db4acda2, 1 problem(s)
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 1
+
+# Base 'main-bad' is main plus one commit whose .telem/scope.yaml is not valid YAML:
+behaviour: [
+  src/main/java/org/springframework/samples/petclinic/owner/
+
+## Finding 2, old pin bfe1867: node <old>/cli.ts chain verify --change CHG-9001 --base main-bad --require all
+<foundry>/packages\foundry\node_modules\yaml\dist\compose\composer.js:70
+                this.errors.push(new errors.YAMLParseError(pos, code, message));
+                                 ^
+
+YAMLParseError: Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 61:
+
+  src/main/java/org/springframework/samples/petclinic/owner/
+                                                            ^
+
+  code: 'BAD_INDENT',
+  pos: [ 73, 74 ],
+  linePos: [ { line: 2, col: 61 }, { line: 2, col: 62 } ]
+}
+
+Node.js v22.23.4
+# exit: 1
+
+## Finding 2, new pin e0ddb83: the same command
+BLOCKED chain verify: .telem/scope.yaml is not valid YAML: Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 61:
+# exit: 2
