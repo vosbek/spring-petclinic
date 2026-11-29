@@ -1,0 +1,64 @@
+schema: foundry.intent/v0
+change_id: CHG-0005
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 9b6c20ff6295141152543115dd7dd1d7996cbabd
+created_at: 2026-11-29T18:53:31Z
+reads: []
+author:
+  name: Foundry builder, for the persona Rosa
+  kind: agent
+  harness: Claude Code
+title: Name the owner in CODEOWNERS for the Foundry job, the workflows, roles.yaml, scope.yaml and CODEOWNERS itself
+problem: "Four paths in the fork decide how every other change is checked: .github/workflows/, .foundry/roles.yaml,
+  .telem/scope.yaml and the CODEOWNERS file that would protect them. Today nothing in GitHub asks for the owner's
+  review when one of them changes; at M1 the ruleset was switched off for three seconds to merge one. The owner accepted
+  D-M2-2, CODEOWNERS with required code-owner review: \"thats been approved. accept all recommendations\", relayed by the
+  coordinator on 2026-11-29 (FBK-M1-07). Foundry's spec/bootstrap.md lists the paths: \"CODEOWNERS names the owner for
+  every file in the table, itself included.\""
+sources:
+  - kind: conversation
+    ref: .foundry/changes/CHG-0005/sources/ticket.md
+    sha256: ab1c29b84cdb54d7116d59c8d861948d1a9eea026fd493e69386e6c29fdf2f44
+    summary: The owner's words as relayed, the accepted item D-M2-2, and the table of protected paths from spec/bootstrap.md.
+playback:
+  text: "One new file, .github/CODEOWNERS, names @vosbek as the owner of exactly four paths: /.github/workflows/,
+    /.github/CODEOWNERS, /.foundry/roles.yaml and /.telem/scope.yaml, with a short comment at the top saying what the
+    file is for. Nothing else outside .foundry/ changes, and the application is the same code. The file does nothing
+    alone: it takes effect when the owner ticks \"Require review from Code Owners\" in the ruleset on main (Step B),
+    which comes after this merge. Until then a change to those paths merges on the Foundry check alone, as today."
+  written_by:
+    name: Foundry builder, a Claude Code session
+    kind: agent
+    harness: Claude Code
+  status: confirmed
+  confirmed_by: Rosa
+  confirmed_at: 2026-11-29T18:53:31Z
+  corrections: []
+requirements:
+  - id: REQ-01
+    text: .github/CODEOWNERS names @vosbek as the owner of /.github/workflows/, /.github/CODEOWNERS, /.foundry/roles.yaml
+      and /.telem/scope.yaml, and of nothing else.
+    acceptance:
+      - id: AC-01
+        given: the candidate commit
+        when: GitHub reads its CODEOWNERS (GET /repos/vosbek/spring-petclinic/codeowners/errors at that commit)
+        then: GitHub reports no errors, so every line parses and @vosbek is an owner GitHub accepts
+      - id: AC-02
+        given: every file in the candidate's tree
+        when: the file's owner is worked out from CODEOWNERS, the last matching line winning
+        then: every file under the four paths is owned by @vosbek alone, every other file has no owner, and each line
+          matches at least one file; a copy with a line missing, a misspelt path or a later line that overrides an owner
+          is refused
+invariants:
+  - id: INV-01
+    text: The application is unchanged. Nothing outside .foundry/ changes except the new file .github/CODEOWNERS.
+  - id: INV-02
+    text: No workflow, no ruleset, .foundry/roles.yaml and .telem/scope.yaml are unchanged.
+non_goals:
+  - Any change to the ruleset on main. Ticking "Require review from Code Owners" is the owner's Step B, after this merge.
+  - Any change to a workflow, to .foundry/roles.yaml or to .telem/scope.yaml.
+open_questions: []
+decision:
+  state: pending
