@@ -58,4 +58,9 @@ coverage:
   files_scanned: 7
   not_scanned: []
 decision:
-  state: pending
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T04:47:35Z
+  over_sha256: 154bd2f2c31ba809c8cd568e306978efa39f301a16f514581450624eccd2c2e9
+  reason: One line of one workflow file; the ruleset's check name and the files the job reads are unchanged.
