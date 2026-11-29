@@ -12,11 +12,11 @@ author:
   harness: Claude Code
 title: Name the owner in CODEOWNERS for the Foundry job, the workflows, roles.yaml, scope.yaml and CODEOWNERS itself
 problem: "Four paths in the fork decide how every other change is checked: .github/workflows/, .foundry/roles.yaml,
-  .telem/scope.yaml and the CODEOWNERS file that would protect them. Today nothing in GitHub asks for the owner's
-  review when one of them changes; at M1 the ruleset was switched off for three seconds to merge one. The owner accepted
-  D-M2-2, CODEOWNERS with required code-owner review: \"thats been approved. accept all recommendations\", relayed by the
-  coordinator on 2026-11-29 (FBK-M1-07). Foundry's spec/bootstrap.md lists the paths: \"CODEOWNERS names the owner for
-  every file in the table, itself included.\""
+  .telem/scope.yaml and the CODEOWNERS file that would protect them. Today nothing in GitHub asks for the owner's review
+  when one of them changes; at M1 the ruleset was switched off for three seconds to merge one. The owner accepted
+  D-M2-2, CODEOWNERS with required code-owner review: \"thats been approved. accept all recommendations\", relayed by
+  the coordinator on 2026-11-29 (FBK-M1-07). Foundry's spec/bootstrap.md lists the paths: \"CODEOWNERS names the owner
+  for every file in the table, itself included.\""
 sources:
   - kind: conversation
     ref: .foundry/changes/CHG-0005/sources/ticket.md
@@ -48,9 +48,8 @@ requirements:
       - id: AC-02
         given: every file in the candidate's tree
         when: the file's owner is worked out from CODEOWNERS, the last matching line winning
-        then: every file under the four paths is owned by @vosbek alone, every other file has no owner, and each line
-          matches at least one file; a copy with a line missing, a misspelt path or a later line that overrides an owner
-          is refused
+        then: every file under the four paths is owned by @vosbek alone, every other file has no owner, and each line matches at
+          least one file; a copy with a line missing, a misspelt path or a later line that overrides an owner is refused
 invariants:
   - id: INV-01
     text: The application is unchanged. Nothing outside .foundry/ changes except the new file .github/CODEOWNERS.
@@ -61,4 +60,10 @@ non_goals:
   - Any change to a workflow, to .foundry/roles.yaml or to .telem/scope.yaml.
 open_questions: []
 decision:
-  state: pending
+  state: go
+  by: Rosa
+  role: Requester (persona)
+  at: 2026-11-29T18:53:42Z
+  over_sha256: 31ecabcc316ef99661e9d1942c4f4106461e77848d3654076aca2bce4cda35f5
+  reason: The owner accepted D-M2-2; the playback names the four paths of spec/bootstrap.md's table, says nothing else
+    changes, and says the file takes effect only with Step B.
