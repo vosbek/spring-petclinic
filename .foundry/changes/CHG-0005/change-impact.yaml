@@ -1,0 +1,111 @@
+schema: foundry.change-impact/v0
+change_id: CHG-0005
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 9b6c20ff6295141152543115dd7dd1d7996cbabd
+author:
+  name: Foundry builder, as checker Pat, from the preview deploys and the diff
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T19:03:52Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0005/intent.yaml
+    revision: 1
+    sha256: 31ecabcc316ef99661e9d1942c4f4106461e77848d3654076aca2bce4cda35f5
+  - record: codebase-map
+    path: .foundry/changes/CHG-0005/codebase-map.yaml
+    revision: 1
+    sha256: 7fea57e32875d2a9adee6cdbfd0d141ce4241d0fa65abb94c6db99c838f683e4
+  - record: build-record
+    path: .foundry/changes/CHG-0005/build-record.yaml
+    revision: 1
+    sha256: be73ed6c04dc58bed9a3bb31b9df3757ee09aefd87e43c3707266b7bea4e558e
+  - record: evidence
+    path: .foundry/changes/CHG-0005/evidence.yaml
+    revision: 1
+    sha256: 3bc1f3b3a9dbb7e7ffaa7d6df3f42fac9de205701b5dda81c20f47db2fb2eb02
+candidate_commit: b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079
+release:
+  mechanism: "Merge to main in the fork. The workflow Deploy to Fly runs on every push to main: ./mvnw -B verify, then it
+    waits for the reviewer of the environment production, the owner, before flyctl deploy. The application is the same
+    code as 9b6c20f, so the release changes FM_COMMIT and nothing the app does."
+  target: Fly app factory-petclinic
+changes:
+  services:
+    status: none
+    checked_by: "diff: fly.toml and the Dockerfile are unchanged"
+  config:
+    status: changed
+    checked_by: "diff: one repository setting file, .github/CODEOWNERS, new. From the merge on, GitHub requests the owner's
+      review on a pull request that touches a listed path; it holds the merge for it only after the owner's Step B. No
+      app property, variable or secret changes"
+    items:
+      - what: The code owners of the files that decide how changes are checked
+        detail: "@vosbek for /.github/workflows/, /.github/CODEOWNERS, /.foundry/roles.yaml and /.telem/scope.yaml"
+        path: .github/CODEOWNERS
+        reversible: true
+  migrations:
+    status: none
+    checked_by: "diff: nothing under src/ changed"
+  api_contracts:
+    status: none
+    checked_by: "diff: nothing under src/ changed; no workflow changed, so the job name foundry chain verify, which the
+      ruleset requires, is unchanged"
+  flags:
+    status: none
+    checked_by: "search: the app has no feature flags"
+  user_visible:
+    status: none
+    checked_by: "INV-01: /owners/1 on the preview at the candidate is byte for byte /owners/1 on production at the base
+      (sha256 014f702a4b03)"
+rollout:
+  - step: Deploy the base, then the candidate, to the preview app factory-petclinic-chg-0001
+    who: CI, the workflow Preview, runs 46298078721 (base) and 46298214217 (candidate)
+    check: Health UP; FM_COMMIT the candidate; the owner page shows Leo at 16 years and 16 Jahre; the same bytes as production
+  - step: Rehearse the rollback on the preview app
+    who: Foundry builder, for Pat
+    check: Base image back, health UP, time recorded; then the candidate image redeployed and checked again
+  - step: Merge; the owner approves the environment production
+    who: the owner
+    check: foundry chain verify passes on this pull request; health UP after the deploy; /owners/1 unchanged
+  - step: The owner ticks "Require review from Code Owners" in the ruleset (Step B)
+    who: the owner
+    check: The ruleset read back through the API lists the code-owner rule, with an empty bypass list
+preview:
+  app: factory-petclinic-chg-0001
+  commit: b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079
+  healthy: true
+  checked_at: 2026-11-29T19:01:55Z
+rollback:
+  method: Redeploy the previous image for the app; remove the file by a change
+  rehearsed: true
+  rehearsal_seconds: 53
+  steps:
+    - fly releases -a factory-petclinic --image, to find the image of the release before this one
+    - fly deploy -a factory-petclinic --image <that image> --env FM_COMMIT=<its commit>, run by the releaser
+    - For the file itself, a change that deletes .github/CODEOWNERS, reviewed by the owner as its code owner once Step B
+      is in
+  limits:
+    - Rehearsed on the preview app, which the owner agreed may stand in for production here (FBK-M1-02).
+    - Redeploying the image does not remove the file from main. Only a merged change does.
+    - None for data. This change stores nothing.
+watch:
+  - signal: Health checks
+    where: Fly, app factory-petclinic
+    expected: UP throughout the deploy
+    window: 15 minutes
+    owner: Pat
+  - signal: Owner page
+    where: /owners/1 on production
+    expected: HTTP 200; Leo at 16 years, the same bytes as before the release
+    window: At release
+    owner: Pat
+  - signal: Code-owner review
+    where: The first pull request after Step B that touches a listed path
+    expected: GitHub shows Review required from @vosbek as code owner, with the Foundry check passing
+    window: The next such pull request
+    owner: Jo
+decision:
+  state: pending
