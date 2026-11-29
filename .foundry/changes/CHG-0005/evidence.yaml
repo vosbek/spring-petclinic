@@ -153,4 +153,11 @@ gaps:
   - The file holds no merge until the owner's Step B; that GitHub then holds a change to a listed path is unshown.
   - The owner coverage check is the builder's own matcher, for the two pattern forms the file uses, not GitHub's.
 decision:
-  state: pending
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T19:03:09Z
+  over_sha256: 3bc1f3b3a9dbb7e7ffaa7d6df3f42fac9de205701b5dda81c20f47db2fb2eb02
+  reason: GitHub reads the file with no errors; the four lines own the nine protected files and nothing else, and four
+    broken copies are refused; one new file changes; the preview at the candidate is healthy and the same bytes as
+    production.
