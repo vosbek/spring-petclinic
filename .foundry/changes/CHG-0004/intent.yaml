@@ -12,10 +12,10 @@ author:
   harness: Claude Code
 title: Move the Foundry pin of the required job to e0ddb83, which repairs three ways round rule evidence.telem
 problem: "The fork's required job, foundry chain verify, runs Foundry at bfe1867. Foundry e0ddb83 repaired ten findings
-  of the unit 9 interrogate; three are in rule evidence.telem as this job runs it: a scope entry without a trailing slash
-  matched nothing, a scope file that is not valid YAML crashed with exit 1 in place of exit 2, and a scope file listed on
-  the base that Git cannot read counted as not adopted. The owner accepted moving the fork onto the fixed commit: \"thats
-  been approved. accept all recommendations\", relayed by the coordinator on 2026-11-29."
+  of the unit 9 interrogate; three are in rule evidence.telem as this job runs it: a scope entry without a trailing
+  slash matched nothing, a scope file that is not valid YAML crashed with exit 1 in place of exit 2, and a scope file
+  listed on the base that Git cannot read counted as not adopted. The owner accepted moving the fork onto the fixed
+  commit: \"thats been approved. accept all recommendations\", relayed by the coordinator on 2026-11-29."
 sources:
   - kind: conversation
     ref: .foundry/changes/CHG-0004/sources/ticket.md
@@ -56,4 +56,10 @@ non_goals:
   - Any change to .telem/scope.yaml, .foundry/roles.yaml or the ruleset.
 open_questions: []
 decision:
-  state: pending
+  state: go
+  by: Rosa
+  role: Requester (persona)
+  at: 2026-11-29T04:46:41Z
+  over_sha256: 2117c550ee0582a70063723e54120ab7f92be20050ac0a1b99c5b31a97eb2bee
+  reason: The owner accepted moving the fork onto the fixed Foundry commit; the playback says one line changes and how the
+    new pin is shown working.
