@@ -1,0 +1,105 @@
+schema: foundry.change-impact/v0
+change_id: CHG-0001
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 9bc30d93fac6000e1e28c4f252c70bb9101e0d34
+author:
+  name: Foundry builder, from the preview deploys
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T01:35:32Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0001/intent.yaml
+    revision: 2
+    sha256: 4122a1213836dc1fd50ae931a2bc7552bdbed65737210ca45f6b9c5a71dc7771
+  - record: codebase-map
+    path: .foundry/changes/CHG-0001/codebase-map.yaml
+    revision: 1
+    sha256: 23c13993c7942c9d4e817933d69cd4a1281ec7fa1e17cd3b89d6cd4dcdf5a722
+  - record: build-record
+    path: .foundry/changes/CHG-0001/build-record.yaml
+    revision: 2
+    sha256: 3dabe48c3d661d9c021458ea76042841df66ce4627fbd064b7ae91b89d2dcece
+  - record: evidence
+    path: .foundry/changes/CHG-0001/evidence.yaml
+    revision: 1
+    sha256: 21113864b91ced4cf150baeb1164e6030af9cb360d1663a740afcfb20596a8b7
+candidate_commit: abced1b4c073c0400212ec203ff5df61cd7d02c4
+release:
+  mechanism: Merge to main in the fork. The workflow Deploy to Fly runs ./mvnw -B verify, then waits for the reviewer of
+    the environment production, the owner, before it runs flyctl deploy.
+  target: Fly app factory-petclinic
+changes:
+  services:
+    status: none
+    checked_by: "diff: fly.toml and the Dockerfile are unchanged"
+  config:
+    status: none
+    checked_by: "diff: no property, variable or secret added"
+  migrations:
+    status: none
+    checked_by: "diff: nothing under src/main/resources/db/ changed; INV-01"
+  api_contracts:
+    status: none
+    checked_by: "diff: no controller changed"
+  flags:
+    status: none
+    checked_by: "search: the app has no feature flags"
+  user_visible:
+    status: changed
+    checked_by: the preview smoke check, and the screenshot of /owners/1 on the preview
+    items:
+      - what: Owner page
+        detail: An Age line under Birth Date for every pet.
+        path: src/main/resources/templates/owners/ownerDetails.html
+        reversible: true
+rollout:
+  - step: Deploy the candidate to the preview app factory-petclinic-chg-0001
+    who: CI, the workflow Preview, run 46211160242
+    check: Health UP; the owner page shows Leo at 16 years
+  - step: Rehearse the rollback on the preview app
+    who: Foundry builder, for Pat
+    check: Previous image back, health UP, no Age line, time recorded
+  - step: Merge; the owner approves the environment production
+    who: the owner
+    check: foundry chain verify passes; health UP after the deploy; the Age line on production
+preview:
+  app: factory-petclinic-chg-0001
+  commit: abced1b4c073c0400212ec203ff5df61cd7d02c4
+  healthy: true
+  checked_at: 2026-11-29T01:34:29Z
+rollback:
+  method: Redeploy the previous image
+  rehearsed: true
+  rehearsal_seconds: 26
+  steps:
+    - fly releases -a factory-petclinic --image, to find the image of the release before this one
+    - fly deploy -a factory-petclinic --image <that image> --env FM_COMMIT=<its commit>, run by the releaser
+  limits:
+    - Rehearsed on the preview app, which the owner agreed may stand in for production here (FBK-M1-02).
+    - None for data. This change stores nothing.
+watch:
+  - signal: Health checks
+    where: Fly, app factory-petclinic
+    expected: UP throughout the deploy
+    window: 15 minutes
+    owner: Pat
+  - signal: Owner page
+    where: /owners/1 on production
+    expected: Age line present; HTTP 200
+    window: At release
+    owner: Pat
+  - signal: Server errors
+    where: Application log
+    expected: No new error type
+    window: 1 hour
+    owner: Jo
+decision:
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T01:35:32Z
+  over_sha256: 9dc5edeefdca38b33ff71c38a314e253b3533f9744cd36cd61b0c54aa8b41a1d
+  reason: Preview healthy at the candidate; rollback rehearsed in 26 seconds.

@@ -1,0 +1,112 @@
+schema: foundry.codebase-map/v0
+change_id: CHG-0001
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: fe1e86e144ffe0142df9ebfb1bed253df3b82096
+author:
+  name: Foundry builder, a Claude Code session
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T01:17:08Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0001/intent.yaml
+    revision: 2
+    sha256: 4122a1213836dc1fd50ae931a2bc7552bdbed65737210ca45f6b9c5a71dc7771
+snapshot:
+  commit: fe1e86e144ffe0142df9ebfb1bed253df3b82096
+  methods:
+    - git
+    - search
+    - manual
+areas:
+  - id: owner
+    name: Owners, pets and visits
+    paths:
+      - src/main/java/org/springframework/samples/petclinic/owner/
+    summary: Entities, repositories and controllers for owners, their pets and visits. Pet holds birthDate as a LocalDate.
+    provenance: observed
+  - id: templates
+    name: Owner and pet pages
+    paths:
+      - src/main/resources/templates/owners/
+      - src/main/resources/templates/pets/
+    summary: Thymeleaf templates. The owner page shows each pet's birth date; the visit form shows it too.
+    provenance: observed
+  - id: messages
+    name: Message bundles
+    paths:
+      - src/main/resources/messages/
+    summary: Eleven bundles; I18nPropertiesSyncTest fails the build when their keys differ.
+    provenance: observed
+  - id: schema
+    name: Database scripts
+    paths:
+      - src/main/resources/db/
+    summary: Schema and sample data per database. Not touched by this change (INV-01).
+    provenance: observed
+touches:
+  - path: src/main/java/org/springframework/samples/petclinic/owner/Pet.java
+    change: modify
+    why: A method that returns the age on a given day.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: src/main/resources/templates/owners/ownerDetails.html
+    change: modify
+    why: The Age line beside Birth Date.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: src/main/resources/messages/
+    change: modify
+    why: The age label and its year and month forms, in all eleven bundles.
+    requirements:
+      - REQ-02
+    provenance: observed
+  - path: src/test/java/org/springframework/samples/petclinic/owner/PetAgeTests.java
+    change: add
+    why: Boundary tests for the age method, one per acceptance criterion of REQ-01.
+    requirements:
+      - REQ-01
+    provenance: declared
+  - path: src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java
+    change: read-only
+    why: Acceptance check for REQ-02; not writable by the implementer.
+    requirements:
+      - REQ-02
+    provenance: observed
+dependents:
+  - path: src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java
+    relation: renders the owner page from the owner and its pets
+    provenance: observed
+  - path: src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java
+    relation: asserts on the owner page model
+    provenance: observed
+  - path: src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java
+    relation: fails the build if a key is missing from any bundle, or if a template holds text that is not a message
+    provenance: observed
+    note: Found by search, confirmed by reading the test.
+existing_tests:
+  - path: src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java
+    layer: unit
+    covers: Owner pages through the controller with a mocked repository.
+  - path: src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java
+    layer: unit
+    covers: Message bundles stay in step, and templates hold no literal text.
+unknowns:
+  - text: Whether a page outside templates/owners/ and templates/pets/ shows a birth date.
+    why: Templates were searched for birthDate by text. There is no Java or template extractor before M3.
+coverage:
+  files_total: 141
+  files_scanned: 47
+  not_scanned:
+    - everything outside owner/, templates/owners/, templates/pets/, messages/, db/ and their tests
+decision:
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T01:17:09Z
+  over_sha256: 23c13993c7942c9d4e817933d69cd4a1281ec7fa1e17cd3b89d6cd4dcdf5a722
+  reason: "Unknown accepted: the visit form shows the birth date, and age there is a non-goal."

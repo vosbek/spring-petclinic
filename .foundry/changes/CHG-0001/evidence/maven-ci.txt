@@ -1,0 +1,37 @@
+# Java CI with Maven, run 46211152447, https://github.com/vosbek/spring-petclinic/actions/runs/46211152447
+# event pull_request, head c8afe75f5052d66707d525f236587e20394e6d83, conclusion success, 2026-11-29T01:25:53Z to 01:27:09Z
+# The run tested the merge 76b9136 of the head into main 9bc30d9. Its tree, 649aa70, is the head's tree, and the head
+# differs from the candidate abced1b4c073c0400212ec203ff5df61cd7d02c4 only under .foundry/.
+# Full log: 205714 bytes, sha256 3f161207d52f2feaacfe7a37341dbd17eaab53ece04b9712fe1d7a1d0af70722, kept in Foundry's evidence/M1/. Excerpt:
+2026-11-29T01:26:03.0147468Z HEAD is now at 76b9136 Merge c8afe75f5052d66707d525f236587e20394e6d83 into 9bc30d93fac6000e1e28c4f252c70bb9101e0d34
+2026-11-29T01:26:09.7066347Z [INFO] --- spring-javaformat:0.0.47:validate (default) @ spring-petclinic ---
+2026-11-29T01:26:10.2801789Z [INFO] --- checkstyle:3.6.0:check (nohttp-checkstyle-validation) @ spring-petclinic ---
+2026-11-29T01:26:14.7983101Z [INFO] Compiling 31 source files with javac [debug parameters release 17] to target/classes
+2026-11-29T01:26:15.5460451Z [INFO] Compiling 23 source files with javac [debug parameters release 17] to target/test-classes
+2026-11-29T01:26:48.1685253Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.13 s -- in org.springframework.samples.petclinic.MySqlIntegrationTests
+2026-11-29T01:26:49.4661900Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.314 s -- in org.springframework.samples.petclinic.PetClinicIntegrationTests
+2026-11-29T01:26:49.5356078Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in org.springframework.samples.petclinic.model.ValidatorTests
+2026-11-29T01:26:49.5461677Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in org.springframework.samples.petclinic.owner.OwnerTests
+2026-11-29T01:26:49.5544592Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.springframework.samples.petclinic.owner.PetAgeTests
+2026-11-29T01:26:50.7472319Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.183 s -- in org.springframework.samples.petclinic.owner.VisitControllerTests
+2026-11-29T01:26:51.6331014Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.264 s -- in org.springframework.samples.petclinic.owner.PetControllerTests$ProcessUpdateFormHasErrors
+2026-11-29T01:26:51.9013312Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.255 s -- in org.springframework.samples.petclinic.owner.PetControllerTests$ProcessCreationFormHasErrors
+2026-11-29T01:26:51.9138343Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.156 s -- in org.springframework.samples.petclinic.owner.PetControllerTests
+2026-11-29T01:26:51.9731915Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in org.springframework.samples.petclinic.owner.PetTypeFormatterTests
+2026-11-29T01:26:52.3619499Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.388 s -- in org.springframework.samples.petclinic.owner.VisitChangeControllerTests
+2026-11-29T01:26:52.9312502Z [INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.559 s -- in org.springframework.samples.petclinic.owner.OwnerControllerTests
+2026-11-29T01:26:52.9442021Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in org.springframework.samples.petclinic.owner.PetValidatorTests$ValidateHasErrors
+2026-11-29T01:26:52.9471831Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in org.springframework.samples.petclinic.owner.PetValidatorTests
+2026-11-29T01:26:53.6401894Z [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.693 s -- in org.springframework.samples.petclinic.service.ClinicServiceTests
+2026-11-29T01:26:54.2812951Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.643 s -- in org.springframework.samples.petclinic.vet.VetControllerTests
+2026-11-29T01:26:54.2958867Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.springframework.samples.petclinic.vet.VetTests
+2026-11-29T01:27:04.1593605Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.862 s -- in org.springframework.samples.petclinic.PostgresIntegrationTests
+2026-11-29T01:27:04.7923398Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.630 s -- in org.springframework.samples.petclinic.PetClinicConcurrencyTests
+2026-11-29T01:27:05.2073527Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.397 s -- in org.springframework.samples.petclinic.system.CrashControllerIntegrationTests
+2026-11-29T01:27:05.3191894Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in org.springframework.samples.petclinic.system.WelcomeControllerTests
+2026-11-29T01:27:05.3271879Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.springframework.samples.petclinic.system.I18nPropertiesSyncTest
+2026-11-29T01:27:05.3361898Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.springframework.samples.petclinic.system.CrashControllerTests
+2026-11-29T01:27:05.7142622Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.376 s -- in org.springframework.samples.petclinic.system.ActuatorExposureTests
+2026-11-29T01:27:06.4218785Z [INFO] Tests run: 100, Failures: 0, Errors: 0, Skipped: 0
+2026-11-29T01:27:06.9866227Z [INFO] BUILD SUCCESS
+2026-11-29T01:27:06.9883544Z [INFO] Total time:  58.126 s

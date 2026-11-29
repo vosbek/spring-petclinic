@@ -1,0 +1,261 @@
+schema: foundry.build-record/v0
+change_id: CHG-0001
+revision: 2
+repo:
+  name: spring-petclinic
+  base_commit: 9bc30d93fac6000e1e28c4f252c70bb9101e0d34
+author:
+  name: Foundry builder, from the event log of Claude Code session c09a11a7
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T01:25:32Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0001/intent.yaml
+    revision: 2
+    sha256: 4122a1213836dc1fd50ae931a2bc7552bdbed65737210ca45f6b9c5a71dc7771
+  - record: codebase-map
+    path: .foundry/changes/CHG-0001/codebase-map.yaml
+    revision: 1
+    sha256: 23c13993c7942c9d4e817933d69cd4a1281ec7fa1e17cd3b89d6cd4dcdf5a722
+harness:
+  name: Claude Code
+  version: 2.1.332
+  model: claude-opus-5-5, effort medium
+  pack:
+    version: 0.1.0 at Foundry 6755570 (stop hook with the fix of 558b4c4)
+    sha256: 8941ee5d6a14ec7b94821204341245ca25a53cd8c07006fc044e45233d4f09b7
+playbook:
+  id: "none: one prompt, recorded with the session"
+  version: "-"
+workspace:
+  kind: worktree
+  isolation: trusted-local
+attempts:
+  - n: 1
+    started_at: 2026-11-29T01:18:49Z
+    ended_at: 2026-11-29T01:21:40Z
+    outcome: candidate
+    commit: abced1b4c073c0400212ec203ff5df61cd7d02c4
+    note: Session c09a11a7-f98c-4380-8e06-213798986edb. 21 edits and commands passed the pre-tool hook; none was refused.
+      Rebased onto main at 9bc30d9 after the Foundry job was fixed; the candidate was
+      8196a2d1b2d7dce3b38538f41daea6f2ac273dff before the rebase, with the same change. The agent ran PetAgeTests,
+      OwnerControllerTests and I18nPropertiesSyncTest, which passed.
+hook_events:
+  - at: 2026-11-29T01:18:55Z
+    attempt: 1
+    hook: pre-tool
+    rule: chain.role
+    action: command
+    target: cd "$PWD"; cat .foundry/changes/CHG-0001/intent.yaml .foundry/changes/CHG-0001/codebase-map.yaml; ls
+      src/main/resources/
+    result: allowed
+  - at: 2026-11-29T01:18:58Z
+    attempt: 1
+    hook: pre-tool
+    rule: chain.role
+    action: command
+    target: cat .foundry/changes/CHG-0001/intent.yaml .foundry/changes/CHG-0001/codebase-map.yaml; ls
+      src/main/resources/messages/
+    result: allowed
+  - at: 2026-11-29T01:19:02Z
+    attempt: 1
+    hook: pre-tool
+    rule: chain.role
+    action: command
+    target: cat src/main/java/org/springframework/samples/petclinic/owner/Pet.java; grep -n -B3 -A8 birthDate
+      src/main/resources/tem
+    result: allowed
+  - at: 2026-11-29T01:19:33Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/java/org/springframework/samples/petclinic/owner/Pet.java
+    result: allowed
+  - at: 2026-11-29T01:19:34Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/java/org/springframework/samples/petclinic/owner/Pet.java
+    result: allowed
+  - at: 2026-11-29T01:19:37Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/templates/owners/ownerDetails.html
+    result: allowed
+  - at: 2026-11-29T01:19:40Z
+    attempt: 1
+    hook: pre-tool
+    rule: chain.role
+    action: command
+    target: cat src/main/resources/messages/messages_en.properties; echo ---; grep -c ""
+      src/main/resources/messages/*.properties
+    result: allowed
+  - at: 2026-11-29T01:20:14Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages.properties
+    result: allowed
+  - at: 2026-11-29T01:20:16Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_de.properties
+    result: allowed
+  - at: 2026-11-29T01:20:18Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_es.properties
+    result: allowed
+  - at: 2026-11-29T01:20:20Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_fa.properties
+    result: allowed
+  - at: 2026-11-29T01:20:22Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_hi.properties
+    result: allowed
+  - at: 2026-11-29T01:20:24Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_ja.properties
+    result: allowed
+  - at: 2026-11-29T01:20:25Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_ko.properties
+    result: allowed
+  - at: 2026-11-29T01:20:27Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_pt.properties
+    result: allowed
+  - at: 2026-11-29T01:20:29Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_ru.properties
+    result: allowed
+  - at: 2026-11-29T01:20:31Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/main/resources/messages/messages_tr.properties
+    result: allowed
+  - at: 2026-11-29T01:20:41Z
+    attempt: 1
+    hook: pre-tool
+    rule: scope.map-paths
+    action: edit
+    target: src/test/java/org/springframework/samples/petclinic/owner/PetAgeTests.java
+    result: allowed
+  - at: 2026-11-29T01:20:42Z
+    attempt: 1
+    hook: pre-tool
+    rule: chain.role
+    action: command
+    target: ./mvnw -q test -Dtest=PetAgeTests,OwnerControllerTests,I18nPropertiesSyncTest 2>&1 | tail -60
+    result: allowed
+  - at: 2026-11-29T01:21:26Z
+    attempt: 1
+    hook: pre-tool
+    rule: chain.role
+    action: command
+    target: grep -h "<testsuite " target/surefire-reports/TEST-*PetAgeTests.xml
+      target/surefire-reports/TEST-*OwnerControllerTests.x
+    result: allowed
+  - at: 2026-11-29T01:21:30Z
+    attempt: 1
+    hook: pre-tool
+    rule: chain.role
+    action: command
+    target: grep -ho 'tests="[0-9]*" errors="[0-9]*" skipped="[0-9]*" failures="[0-9]*"'
+      target/surefire-reports/TEST-*PetAgeTests.x
+    result: allowed
+candidate:
+  commit: abced1b4c073c0400212ec203ff5df61cd7d02c4
+  branch: foundry/CHG-0001
+  out_of_scope: []
+  files_changed:
+    - path: src/main/java/org/springframework/samples/petclinic/owner/Pet.java
+      insertions: 19
+      deletions: 0
+    - path: src/main/resources/messages/messages.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_de.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_es.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_fa.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_hi.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_ja.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_ko.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_pt.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_ru.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/messages/messages_tr.properties
+      insertions: 3
+      deletions: 0
+    - path: src/main/resources/templates/owners/ownerDetails.html
+      insertions: 3
+      deletions: 0
+    - path: src/test/java/org/springframework/samples/petclinic/owner/PetAgeTests.java
+      insertions: 61
+      deletions: 0
+egress:
+  - endpoint: Anthropic API, from Claude Code
+    purpose: Model calls. The intent, the map and the Pet Clinic files the agent read were sent.
+  - endpoint: Maven repositories
+    purpose: Build dependencies for ./mvnw, if not already in the local cache. Not observed separately.
+limitations:
+  - "The agent ran on the builder's Windows machine in a clone under a temporary folder. Nothing enforced a sandbox:
+    isolation is trusted-local."
+  - Claude Code was started with --setting-sources project, so no user settings or plugins loaded, but the user's own
+    CLAUDE.md was still read.
+  - The builder changed the line endings of the 13 files back to LF before the commit; the content is the agent's.
+  - Hook events are the pre-tool hook's own log lines. The rule for an allowed edit is the scope rule it passed; Bash
+    commands pass only the decide check.
+decision:
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T01:25:33Z
+  over_sha256: 3dabe48c3d661d9c021458ea76042841df66ce4627fbd064b7ae91b89d2dcece
+  reason: Rebased onto main; the diff outside .foundry/ is the same as before.
