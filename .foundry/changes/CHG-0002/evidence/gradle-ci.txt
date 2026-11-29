@@ -1,0 +1,7 @@
+# Java CI with Gradle, run 46220645087, pull request #27, head 995cd61, Java 17
+# https://github.com/vosbek/spring-petclinic/actions/runs/46220645087
+# Gradle prints no per-test counts. The Cucumber engine ran: its warning about the classpath selector is in the log.
+> Task :testClasses
+(1) [WARNING] [cucumber] The classpath resource selector 'telem/features' should not be used to select features in a package. Use the package selector with 'telem.features' instead (via @Suite org.springframework.samples.petclinic.telem.TelemSuiteTest).
+> Task :test
+BUILD SUCCESSFUL in 1m 34s

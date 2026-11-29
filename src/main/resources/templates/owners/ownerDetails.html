@@ -53,7 +53,7 @@
           <dt th:text="#{birthDate}">Birth Date</dt>
           <dd th:text="${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}"></dd>
           <dt th:text="#{age}">Age</dt>
-          <dd th:with="petAge=${pet.getAge(#temporals.createToday())}"
+          <dd th:with="petAge=${pet.getAge(today)}"
             th:text="${petAge == null} ? '' : (${petAge.years > 0} ? #{ageYears(${petAge.years})} : #{ageMonths(${petAge.months})})"></dd>
           <dt th:text="#{type}">Type</dt>
           <dd th:text="${pet.type}"></dd>

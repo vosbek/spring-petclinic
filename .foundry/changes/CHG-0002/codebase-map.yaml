@@ -1,0 +1,164 @@
+schema: foundry.codebase-map/v0
+change_id: CHG-0002
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 91f728bfeb9908174ab31d676c12d02049897025
+author:
+  name: Foundry builder, a Claude Code session
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T02:51:07Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0002/intent.yaml
+    revision: 1
+    sha256: 04418113f28b5a8b626c5646970cceb7a62369c3519152ba985243ad8482fbd4
+snapshot:
+  commit: 91f728bfeb9908174ab31d676c12d02049897025
+  methods:
+    - git
+    - search
+    - manual
+areas:
+  - id: owner
+    name: Owners, pets and visits
+    paths:
+      - src/main/java/org/springframework/samples/petclinic/owner/
+    summary: OwnerController renders the owner page from OwnerRepository.findById. Pet.getAge(day) gives the age on a day.
+    provenance: observed
+  - id: templates
+    name: Owner pages
+    paths:
+      - src/main/resources/templates/owners/
+    summary: ownerDetails.html shows each pet's Age line and asks Thymeleaf for today's date itself.
+    provenance: observed
+  - id: messages
+    name: Message bundles
+    paths:
+      - src/main/resources/messages/
+    summary: Eleven bundles; messages_en is empty and falls back to the base bundle. The locale is chosen with ?lang=.
+    provenance: observed
+  - id: build
+    name: Build files
+    paths:
+      - pom.xml
+      - build.gradle
+    summary: Maven and Gradle builds, both run in CI. Spring Boot 4.1.0, Java 17.
+    provenance: observed
+touches:
+  - path: src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java
+    change: modify
+    why: Takes a java.time.Clock (the system clock unless a bean is supplied) and puts today's date in the owner page's
+      model, so a test can set the day.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: src/main/resources/templates/owners/ownerDetails.html
+    change: modify
+    why: The Age line uses the model's date instead of asking for today itself. Nothing else on the page changes.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: pom.xml
+    change: modify
+    why: Cucumber-JVM, the JUnit Platform suite engine and jsoup, test scope only.
+    requirements:
+      - REQ-01
+      - REQ-03
+    provenance: declared
+  - path: build.gradle
+    change: modify
+    why: The same test dependencies for the Gradle build.
+    requirements:
+      - REQ-01
+      - REQ-03
+    provenance: declared
+  - path: src/test/java/org/springframework/samples/petclinic/telem/
+    change: add
+    why: The Telem suite class, World, steps, fakes, hooks, network block, self-check test and parity test.
+    requirements:
+      - REQ-01
+      - REQ-02
+      - REQ-03
+    provenance: declared
+  - path: src/test/resources/telem/
+    change: add
+    why: The feature files and the self-check features.
+    requirements:
+      - REQ-01
+      - REQ-02
+      - REQ-03
+    provenance: declared
+  - path: src/test/telem/
+    change: add
+    why: WRITING-TESTS.md, WRITING-FAKES.md, COLLECTED-WISDOM.md, the bootstrap report and the flow notes.
+    requirements:
+      - REQ-01
+    provenance: declared
+  - path: .telem/
+    change: add
+    why: bdd-onboarding-progress.json, and scope.yaml, which adopts Telem for owner behaviour.
+    requirements:
+      - REQ-04
+    provenance: declared
+  - path: .github/workflows/foundry.yml
+    change: modify
+    why: Pins the Foundry job to the Foundry commit that has rule evidence.telem. Written by the engineer, not the agent.
+    requirements:
+      - REQ-04
+    provenance: declared
+  - path: src/test/java/org/springframework/samples/petclinic/owner/PetAgeTests.java
+    change: read-only
+    why: The unit tests of CHG-0001. They must still pass unchanged; the mutation probe compares them with the Telem suite.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java
+    change: read-only
+    why: The existing owner page tests. They must pass unchanged with the controller's new Clock.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java
+    change: read-only
+    why: Bundles stay in step and templates hold no literal text. Must pass unchanged.
+    requirements:
+      - REQ-02
+    provenance: observed
+dependents:
+  - path: src/main/java/org/springframework/samples/petclinic/owner/Pet.java
+    relation: getAge(day) is what the Age line shows. Not changed.
+    provenance: observed
+  - path: src/main/java/org/springframework/samples/petclinic/owner/Visit.java
+    relation: isUpcoming() reads LocalDate.now() for the visit links on the same page. Not changed and not faked by this change.
+    provenance: observed
+  - path: src/main/resources/messages/
+    relation: The Age label and its year and month forms. Not changed; the scenarios state each bundle's words.
+    provenance: observed
+existing_tests:
+  - path: src/test/java/org/springframework/samples/petclinic/owner/PetAgeTests.java
+    layer: unit
+    covers: Pet.getAge for AC-01 to AC-03 of CHG-0001 and a null birth date.
+  - path: src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java
+    layer: unit
+    covers: Owner pages through the controller with a Mockito repository. Does not check the Age line.
+  - path: src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java
+    layer: unit
+    covers: Bundle keys in step, and no literal text in templates.
+unknowns:
+  - text: Whether a visit's upcoming links on the owner page should be specified with a faked clock too.
+    why: Visit.isUpcoming reads the system clock inside the entity. The scenarios give pets no visits; specifying visits is
+      a non-goal of this change.
+coverage:
+  files_total: 155
+  files_scanned: 41
+  not_scanned:
+    - everything outside owner/, templates/owners/, messages/, the build files and their tests
+decision:
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T02:51:08Z
+  over_sha256: 1977e58912c8351fd8c651c6e0aa2656ae237d539c1bac97af068206bee9e3fb
+  reason: "Unknown accepted: visit links read the system clock; visits are a non-goal, and the scenarios give pets no visits."

@@ -1,0 +1,7 @@
+# Telem adoption for this repository. Foundry's rule evidence.telem reads this file from the base branch:
+# a change to a path under one of these prefixes needs a passed telem layer in its evidence record.
+# Based on the Telem methodology (https://github.com/omervk/telem). Change it only through a reviewed change.
+behaviour:
+  - src/main/java/org/springframework/samples/petclinic/owner/
+  - src/main/resources/templates/owners/
+  - src/main/resources/messages/

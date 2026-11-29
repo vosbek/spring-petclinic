@@ -1,0 +1,123 @@
+schema: foundry.intent/v0
+change_id: CHG-0002
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 91f728bfeb9908174ab31d676c12d02049897025
+author:
+  name: Foundry builder, for the persona Rosa
+  kind: agent
+  harness: Claude Code
+created_at: '2026-11-29T02:50:20Z'
+reads: []
+title: Specify the pet's age on the owner page with Telem flows, and adopt Telem
+problem: >-
+  The pet's age on the owner page (CHG-0001) is checked by unit tests of Pet.getAge and one smoke check of the preview.
+  Nothing drives the page through its controller on a fixed day, in each language, and checks everything it shows. A
+  change to the template or to a message bundle passes those unit tests.
+sources:
+  - kind: ticket
+    ref: .foundry/changes/CHG-0002/sources/ticket.md
+    sha256: 2d6082b2691f6e47fcf96ea42711339a43b82d2119495b8cc813150e60474aaa
+    summary: "The owner's request, relayed: adopt Telem (telem-seed) in M1 and in the workflow."
+  - kind: code
+    ref: src/main/resources/templates/owners/ownerDetails.html
+    summary: The owner page. It works out today's date itself, so a test cannot fix the day.
+playback:
+  text: >-
+    Telem flows describe what the owner page shows for each pet's age, on a day the test sets, in every language the app
+    ships, through the real controller and template, with the owner store and the clock faked. Every read the page makes
+    is claimed by a scenario. A set of self-checks proves the suite can fail. The page itself shows exactly what it
+    shows today; the only production change lets a test set the day. After this change, a change to the owner pages, the
+    owner code or the message bundles needs a passed Telem run in its evidence.
+  written_by:
+    name: Foundry builder, a Claude Code session
+    kind: agent
+    harness: Claude Code
+  status: confirmed
+  confirmed_by: Rosa
+  confirmed_at: '2026-11-29T02:50:20Z'
+  corrections:
+    - by: Rosa
+      was: Telem flows cover English.
+      now: Telem flows cover every language the app ships, one example per bundle.
+    - by: Jo
+      was: The tests read the system clock and work out the expected age.
+      now: The day is set by each scenario, and each expected value is written in the scenario.
+requirements:
+  - id: REQ-01
+    text: Telem flows specify the Age line on the owner page, through the controller, with the day and the owner store faked.
+    acceptance:
+      - id: AC-01
+        given: the pet Leo, born 2010-09-07, and the day is 2026-11-28
+        when: a person opens the owner page
+        then: the Age line reads 16 years, and the scenario claims the read of the owner
+      - id: AC-02
+        given: a pet born 2026-03-15, and the day is 2026-11-28
+        when: a person opens the owner page
+        then: the Age line reads 8 months
+      - id: AC-03
+        given: a pet born 2010-11-29, and the day is 2026-11-28, the day before its birthday
+        when: a person opens the owner page
+        then: the Age line reads 15 years
+      - id: AC-04
+        given: pets aged exactly one year, exactly one month, and under one month on the day
+        when: a person opens the owner page
+        then: the Age lines read 1 year, 1 month and 0 months
+      - id: AC-05
+        given: a pet with no birth date, and a pet whose birth date is after the day
+        when: a person opens the owner page
+        then: their Age lines are empty and the rest of the page is shown
+  - id: REQ-02
+    text: The Age label and its year and month forms are specified in every language the app ships.
+    acceptance:
+      - id: AC-06
+        given: Leo and a pet born 2026-03-15, the day 2026-11-28, and each of the eleven bundles under
+          src/main/resources/messages/
+        when: a person opens the owner page in that bundle's language
+        then: the label and both values are that bundle's own words, written out in the scenario
+  - id: REQ-03
+    text: The suite proves it can fail.
+    acceptance:
+      - id: AC-07
+        given: self-checks for an unclaimed read, a wrong expected value, an outbound network call and a scenario with no day
+          set
+        when: the build runs
+        then: each self-check fails for its own named reason, and the build fails if any of them passes
+  - id: REQ-04
+    text: Telem is adopted for owner behaviour.
+    acceptance:
+      - id: AC-08
+        given: .telem/scope.yaml on main lists the owner code, the owner templates and the message bundles, and the Foundry job
+          is pinned to a commit with rule evidence.telem
+        when: a later change to one of those paths has no passed telem layer in its evidence
+        then: the required job foundry chain verify refuses it
+invariants:
+  - id: INV-01
+    text: The owner page shows the same thing as before for every pet on every day.
+  - id: INV-02
+    text: No stored data changes. Files under src/main/resources/db/ are untouched.
+  - id: INV-03
+    text: Cucumber and the other new libraries are test-scope only. The application gains no runtime dependency.
+non_goals:
+  - Telem flows for other pages or for forms.
+  - Tests against MySQL or Postgres.
+  - The seed's flag permutation runner, linters and decision-table checker.
+open_questions:
+  - id: Q-01
+    text: Which languages count as shipped?
+    required: true
+    resolved: true
+    answer: The eleven bundles under src/main/resources/messages/, with messages_en falling back to the base bundle.
+    answered_by: Rosa
+  - id: Q-02
+    text: Should the Telem suite also run against the real H2 repository?
+    required: false
+    resolved: false
+decision:
+  state: go
+  by: Rosa
+  role: Requester (persona)
+  at: 2026-11-29T02:50:26Z
+  over_sha256: 04418113f28b5a8b626c5646970cceb7a62369c3519152ba985243ad8482fbd4
+  reason: The playback says what was asked, with both corrections. Every language, and the day set by the scenario.

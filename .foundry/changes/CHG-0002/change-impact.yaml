@@ -1,0 +1,103 @@
+schema: foundry.change-impact/v0
+change_id: CHG-0002
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 91f728bfeb9908174ab31d676c12d02049897025
+author:
+  name: Foundry builder, as checker Pat, from the preview deploys and the diff
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T03:54:52Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0002/intent.yaml
+    revision: 1
+    sha256: 04418113f28b5a8b626c5646970cceb7a62369c3519152ba985243ad8482fbd4
+  - record: codebase-map
+    path: .foundry/changes/CHG-0002/codebase-map.yaml
+    revision: 1
+    sha256: 1977e58912c8351fd8c651c6e0aa2656ae237d539c1bac97af068206bee9e3fb
+  - record: build-record
+    path: .foundry/changes/CHG-0002/build-record.yaml
+    revision: 1
+    sha256: 99cf6c2efff98a9e64b7a55fb9ec28c299c0dac9b9e3497277f2241a9bc33db0
+  - record: evidence
+    path: .foundry/changes/CHG-0002/evidence.yaml
+    revision: 1
+    sha256: 9b0d99aee7976617291d47be4bd0a26f7a84b1de00ee13ebbf511b8cbff3529a
+candidate_commit: 1a9c58601a063ceb308505b2ca1475e1675624db
+release:
+  mechanism: "Merge to main in the fork. The workflow Deploy to Fly runs on every push to main: ./mvnw -B verify, then it
+    waits for the reviewer of the environment production, the owner, before flyctl deploy."
+  target: Fly app factory-petclinic
+changes:
+  services:
+    status: none
+    checked_by: "diff: fly.toml and the Dockerfile are unchanged"
+  config:
+    status: none
+    checked_by: "diff: no property, variable or secret added. The controller takes a Clock bean if one exists, and there is
+      none in production"
+  migrations:
+    status: none
+    checked_by: "diff: nothing under src/main/resources/db/ changed; INV-02"
+  api_contracts:
+    status: none
+    checked_by: "diff: no route, parameter or model name removed. The owner page model gains \"today\"; OwnerController's
+      constructor gains an optional Clock"
+  flags:
+    status: none
+    checked_by: "search: the app has no feature flags"
+  user_visible:
+    status: none
+    checked_by: "INV-01: /owners/1 on the preview at the candidate is byte for byte /owners/1 on production at the base
+      (sha256 014f702a4b03)"
+rollout:
+  - step: Deploy the base, then the candidate, to the preview app factory-petclinic-chg-0001
+    who: CI, the workflow Preview, runs 46220675944 (base) and 46220808606 (candidate)
+    check: Health UP; the owner page shows Leo at 16 years and 16 Jahre; the same bytes as production
+  - step: Rehearse the rollback on the preview app
+    who: Foundry builder, for Pat
+    check: Base image back, health UP, time recorded; then the candidate image redeployed and checked again
+  - step: Merge; the owner approves the environment production
+    who: the owner
+    check: foundry chain verify passes; health UP after the deploy; /owners/1 unchanged
+preview:
+  app: factory-petclinic-chg-0001
+  commit: 1a9c58601a063ceb308505b2ca1475e1675624db
+  healthy: true
+  checked_at: 2026-11-29T03:37:14Z
+rollback:
+  method: Redeploy the previous image
+  rehearsed: true
+  rehearsal_seconds: 50
+  steps:
+    - fly releases -a factory-petclinic --image, to find the image of the release before this one
+    - fly deploy -a factory-petclinic --image <that image> --env FM_COMMIT=<its commit>, run by the releaser
+  limits:
+    - Rehearsed on the preview app, which the owner agreed may stand in for production here (FBK-M1-02).
+    - None for data. This change stores nothing.
+watch:
+  - signal: Health checks
+    where: Fly, app factory-petclinic
+    expected: UP throughout the deploy
+    window: 15 minutes
+    owner: Pat
+  - signal: Owner page
+    where: /owners/1 on production
+    expected: HTTP 200; Leo at 16 years, as before the release
+    window: At release
+    owner: Pat
+  - signal: Server errors
+    where: Application log
+    expected: No new error type
+    window: 1 hour
+    owner: Jo
+decision:
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T03:54:53Z
+  over_sha256: 66310267a547b590db4477a234e06d81693d155cf0d04316fb4d84120bb7ba4a
+  reason: Preview healthy at the candidate, the owner page the same bytes as production; rollback rehearsed in 50 seconds.
