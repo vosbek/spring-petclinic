@@ -83,4 +83,10 @@ coverage:
   files_scanned: 10
   not_scanned: []
 decision:
-  state: pending
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T18:55:02Z
+  over_sha256: 7fea57e32875d2a9adee6cdbfd0d141ce4241d0fa65abb94c6db99c838f683e4
+  reason: One new file under .github/; the four paths it names are marked read-only, so the chain refuses any change to
+    them here.
