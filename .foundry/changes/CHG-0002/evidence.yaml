@@ -1,0 +1,246 @@
+schema: foundry.evidence/v0
+change_id: CHG-0002
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 91f728bfeb9908174ab31d676c12d02049897025
+author:
+  name: Foundry builder, as checker Pat, from the fork's CI runs, a run on a clean worktree of the candidate, the mutation
+    probe and the preview
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T03:54:25Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0002/intent.yaml
+    revision: 1
+    sha256: 04418113f28b5a8b626c5646970cceb7a62369c3519152ba985243ad8482fbd4
+  - record: codebase-map
+    path: .foundry/changes/CHG-0002/codebase-map.yaml
+    revision: 1
+    sha256: 1977e58912c8351fd8c651c6e0aa2656ae237d539c1bac97af068206bee9e3fb
+  - record: build-record
+    path: .foundry/changes/CHG-0002/build-record.yaml
+    revision: 1
+    sha256: 99cf6c2efff98a9e64b7a55fb9ec28c299c0dac9b9e3497277f2241a9bc33db0
+candidate_commit: 1a9c58601a063ceb308505b2ca1475e1675624db
+runner:
+  identity: "GitHub Actions in the fork: Java CI with Maven, run 46220645012, and with Gradle, run 46220645087, on the
+    head 995cd61, whose code is the candidate's, ran remote. The mutation probe, the self-check probe and PIT ran on the
+    builder's machine, each in a clean detached worktree of the candidate, so the record as a whole is trusted-local"
+  isolation: trusted-local
+  oracle_sha256: 0b14c22c9f885a4bec446e782658219a403118b57efa3077d23058ead920344d
+layers:
+  - id: compile
+    name: Compile and style
+    proves: The code compiles, and meets spring-javaformat and the checkstyle rules, in the Maven and the Gradle build. The
+      runtime dependency list of the candidate is the same as the base, 107 artifacts, the same list (INV-03).
+    does_not_prove: That any behaviour is right. The Gradle runtime classpath was not listed.
+    stage: pull-request
+    tool: Maven and Gradle
+    command: ./mvnw -B verify; ./gradlew build; ./mvnw -o dependency:list -DincludeScope=runtime on base and candidate
+    status: passed
+    requirements:
+      - INV-03
+    artifacts:
+      - path: .foundry/changes/CHG-0002/evidence/maven-ci.txt
+        sha256: 922540064f27f3de8bca77f353ede5de3453a290e3594510e96364fc18f428ee
+      - path: .foundry/changes/CHG-0002/evidence/gradle-ci.txt
+        sha256: 14001cd0ecec575a6f70c15613dfd4010d097e9264d5af47c320b1974b742e5a
+      - path: .foundry/changes/CHG-0002/evidence/runtime-deps.txt
+        sha256: 74f4be98e1999ead4de5a333ce2ad2fcf2ffccc0cb6c8803c6a2ac7649901118
+  - id: unit
+    name: Unit tests
+    proves: The tests other than Telem pass unchanged with the controller's new Clock, the three read-only tests among them.
+    does_not_prove: What the owner page shows. On the probe they failed on 3 of 15 planted bad changes.
+    stage: pull-request
+    tool: JUnit
+    command: ./mvnw -B verify
+    status: passed
+    counts:
+      tests: 96
+      failed: 0
+    requirements:
+      - INV-01
+    negative_control:
+      what: "The mutation probe: the unit tests failed on P1 (months as years), P2 (birthday a day early) and B3 (German keys
+        removed), as they should"
+      status: failed-as-expected
+    artifacts:
+      - path: .foundry/changes/CHG-0002/evidence/maven-ci.txt
+        sha256: 922540064f27f3de8bca77f353ede5de3453a290e3594510e96364fc18f428ee
+      - path: .foundry/changes/CHG-0002/evidence/mutation-probe.txt
+        sha256: 8f37718c60e22eb4f5c91034b804b10654c74815d02dde1e22acce11af23a6e8
+  - id: telem
+    name: Telem flows (Cucumber-JVM, faked owner store and clock)
+    proves: "The owner page, through the real controller, template and bundles, shows each pet's age on the day the scenario
+      sets: years, months under one year, nothing for an unknown or future birth date, in every shipped language and
+      every plural form the bundles have, with every read of the owner store claimed. The suite cannot pass silently:
+      each self-check fails for its own reason."
+    does_not_prove: "Integration with the real database or other services, non-functional behaviour, or production. Visits
+      on the page are not specified: Visit.isUpcoming reads the system clock. The fake owner store is checked against
+      the real repository for findById only."
+    stage: pull-request
+    tool: Cucumber-JVM 8.0.4 on JUnit Platform 6.1.3
+    command: ./mvnw -B verify
+    status: passed
+    counts:
+      scenarios: 67
+      failed: 0
+      self_checks: 4
+      cleanup_tests: 4
+      parity_tests: 3
+    negative_control:
+      what: 4 self-checks each failed for its named reason (TelemSelfChecksTest). On the probe, a self-check made to pass, the
+        network block removed, and the unowned check skipped each made TelemSelfChecksTest fail
+      status: failed-as-expected
+    requirements:
+      - AC-01
+      - AC-02
+      - AC-03
+      - AC-04
+      - AC-05
+      - AC-06
+      - AC-07
+    artifacts:
+      - path: .foundry/changes/CHG-0002/evidence/telem-report.txt
+        sha256: e3784595d163ce18e6b5ca6fdedb384df982cf0b4f6dc30aa95b4f03ae541887
+      - path: .foundry/changes/CHG-0002/evidence/mutation-probe.txt
+        sha256: 8f37718c60e22eb4f5c91034b804b10654c74815d02dde1e22acce11af23a6e8
+      - path: .foundry/changes/CHG-0002/evidence/maven-ci.txt
+        sha256: 922540064f27f3de8bca77f353ede5de3453a290e3594510e96364fc18f428ee
+  - id: mutation
+    name: Planted bad changes (mutation probe) and PIT
+    proves: "Which suite notices a broken change. Probe: the Telem suite failed on 14 of 15 planted changes and the unit
+      tests on 3; the one change neither caught, PR #26's edit of the bundle test alone, changes no behaviour and is
+      refused by rule oracle.read-only. PIT on Pet and OwnerController, 47 bytecode mutants: the unit tests killed 37
+      and Telem 12; on Pet.getAge and OwnerController.showOwner both killed all 8; Telem alone killed 3. PIT cannot
+      mutate the template, the bundles or a test file, where 9 of the 15 planted changes are."
+    does_not_prove: Anything about code the flow does not reach.
+    stage: pull-request
+    tool: tools/mutation-probe.mjs (Foundry), PIT 1.30.2
+    command: node tools/mutation-probe.mjs plan-main.json; pitest-maven mutationCoverage
+    status: passed
+    counts:
+      planted: 15
+      killed_by_telem: 14
+      killed_by_unit: 3
+      pit_mutants: 47
+      pit_killed_by_unit: 37
+      pit_killed_by_telem: 12
+    requirements:
+      - REQ-01
+      - REQ-02
+      - REQ-03
+    artifacts:
+      - path: .foundry/changes/CHG-0002/evidence/mutation-probe.txt
+        sha256: 8f37718c60e22eb4f5c91034b804b10654c74815d02dde1e22acce11af23a6e8
+      - path: .foundry/changes/CHG-0002/evidence/pit-unit-mutations.csv
+        sha256: c4cc614ab8be346c1dc8795abfa145737db9d4ce4f7a95ab656cca4d0a941091
+      - path: .foundry/changes/CHG-0002/evidence/pit-telem-mutations.csv
+        sha256: 69a05632da18db5ebb95a37d9d9a4af6581c450d05d09b13812e5b2cfd050c4f
+  - id: preview-smoke
+    name: Preview smoke check and rollback rehearsal
+    proves: The deployed candidate shows Leo's age, 16 years and 16 Jahre, health is UP, and the owner page is byte for byte
+      the page production shows (INV-01). A rollback to the base image took 50 s to health UP.
+    does_not_prove: Behaviour under load, or with other data.
+    stage: before-release
+    tool: curl, fly
+    command: GET /actuator/health and /owners/1 on factory-petclinic-chg-0001.fly.dev
+    status: passed
+    counts:
+      checks: 5
+      failed: 0
+    requirements:
+      - AC-01
+      - INV-01
+    artifacts:
+      - path: .foundry/changes/CHG-0002/evidence/preview-smoke.txt
+        sha256: dd63121c7f7b9b86c687dfe9984f6d590d90376e4c75295abce5d1eb184313ec
+  - id: postgres
+    name: PostgreSQL and MySQL integration
+    proves: The app starts and serves against real PostgreSQL and MySQL, in containers.
+    does_not_prove: Anything about the production database. Production runs on in-memory H2.
+    stage: pull-request
+    tool: JUnit with Testcontainers
+    command: ./mvnw -B verify
+    status: passed
+    counts:
+      tests: 4
+      failed: 0
+    requirements:
+      - INV-02
+    artifacts:
+      - path: .foundry/changes/CHG-0002/evidence/maven-ci.txt
+        sha256: 922540064f27f3de8bca77f353ede5de3453a290e3594510e96364fc18f428ee
+  - id: contract
+    name: Interface contract
+    proves: Consumers of an interface still get what they were promised.
+    does_not_prove: ""
+    stage: pull-request
+    status: not-applicable
+    reason: No service interface is changed.
+requirement_matrix:
+  - id: AC-01
+    layers:
+      - telem
+      - preview-smoke
+    status: proven
+  - id: AC-02
+    layers:
+      - telem
+    status: proven
+  - id: AC-03
+    layers:
+      - telem
+    status: proven
+  - id: AC-04
+    layers:
+      - telem
+    status: proven
+  - id: AC-05
+    layers:
+      - telem
+    status: proven
+  - id: AC-06
+    layers:
+      - telem
+    status: proven
+  - id: AC-07
+    layers:
+      - telem
+      - mutation
+    status: proven
+  - id: AC-08
+    layers: []
+    status: unproven
+  - id: INV-01
+    layers:
+      - preview-smoke
+      - unit
+    status: proven
+  - id: INV-02
+    layers:
+      - postgres
+    status: proven
+  - id: INV-03
+    layers:
+      - compile
+    status: proven
+gaps:
+  - "AC-08 can only be shown after the merge: the job is pinned by main, so the refusal of a later change with no telem
+    layer is shown on a separate pull request and recorded in Foundry's evidence, not here."
+  - The Gradle build passed, but Gradle prints no per-test counts; the Telem counts are from Maven.
+  - The skill's blind test was not run, and the fake owner store has a parity test for findById only.
+  - "Found while writing the scenarios and not fixed here: Russian ages from 36 up read лет where Russian uses год (41
+    лет); Farsi ages use Persian digits; the owner page reads the owner twice."
+  - oracle_sha256 is the digest of the three read-only test files at the candidate, joined in the map's order.
+decision:
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T03:54:26Z
+  over_sha256: 9b0d99aee7976617291d47be4bd0a26f7a84b1de00ee13ebbf511b8cbff3529a
+  reason: "Telem passed 67 scenarios on CI and here, and its 4 self-checks fail for their own reasons. On the probe it
+    failed on 14 of 15 planted changes, the unit tests on 3. Runtime dependencies unchanged. Accepted: AC-08 shown after
+    the merge on a separate PR; the Russian plural bug left for its own change."

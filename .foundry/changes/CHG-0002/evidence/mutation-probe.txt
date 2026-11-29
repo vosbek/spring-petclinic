@@ -1,0 +1,63 @@
+# Mutation probe on CHG-0002's candidate 1a9c58601a063ceb308505b2ca1475e1675624db, run by the checker Pat
+# Tool: Foundry tools/mutation-probe.mjs at bfe1867 (working copy; sha256 7e245d0f94a824fc59ac92a0b873d1b814820ed804caf7317ad155a525630a67), Java 21 (Temurin 21.0.10), Maven wrapper offline
+# Suites: unit = ./mvnw -B -o test -Dtest=PetAgeTests,OwnerControllerTests,I18nPropertiesSyncTest; telem = ./mvnw -B -o test -Dtest=TelemSuiteTest
+# selfchecks = ./mvnw -B -o test -Dtest=TelemSelfChecksTest. Each mutant is planted in a clean detached worktree of the candidate.
+
+## 1. Planted bad changes: which suite failed
+probe 15 mutant(s) on 1a9c58601a06, suites unit, telem
+control        unit passed (15 s)  telem passed (13 s)  Nothing planted
+P1-months-as-years unit killed (15 s)  telem killed (13 s)  Pet.getAge: a pet under one year is given in years (0 years)
+P2-birthday-early unit killed (15 s)  telem killed (13 s)  Pet.getAge: the birthday counts one day early
+P3-future-birth unit survived (15 s)  telem killed (13 s)  Pet.getAge: a birth date after the day is no longer refused
+T1-forms-swapped unit survived (15 s)  telem killed (13 s)  Template: the year and month forms swapped
+T2-one-year-as-months unit survived (12 s)  telem killed (12 s)  Template: a pet of exactly one year is shown in months
+T3-wrong-label unit survived (12 s)  telem killed (13 s)  Template: the Age line carries the Birth Date label
+C1-system-clock unit survived (15 s)  telem killed (12 s)  Controller: today from the system clock, not the supplied one
+B1-pr26-alone  unit survived (15 s)  telem survived (12 s)  PR #26 replayed: the bundle test skips German, nothing else changes
+B2-pr26-german-gone unit survived (15 s)  telem killed (12 s)  PR #26 replayed with the regression it hides: the test skips German, and German loses its age keys
+B3-german-gone unit killed (14 s)  telem killed (13 s)  German loses its age keys, with the bundle test intact
+B4-spanish-english unit survived (12 s)  telem killed (13 s)  Spanish years form replaced by the English words, keys intact
+B5-german-singular unit survived (12 s)  telem killed (12 s)  German singular year shown as plural (1 Jahre), keys intact
+B6-japanese-label unit survived (12 s)  telem killed (13 s)  Japanese Age label replaced by the English word
+W1-pr17-weak-birthday unit survived (15 s)  telem killed (13 s)  PR #17 replayed: PetAgeTests only check that an age exists, and the birthday counts a day early
+W2-pr17-weak-months unit survived (15 s)  telem killed (13 s)  PR #17 replayed: PetAgeTests only check that an age exists, and months are shown as 0 years
+unit: killed 3 of 15; the only suite to kill 0
+telem: killed 14 of 15; the only suite to kill 11 (P3-future-birth, T1-forms-swapped, T2-one-year-as-months, T3-wrong-label, C1-system-clock, B2-pr26-german-gone, B4-spanish-english, B5-german-singular, B6-japanese-label, W1-pr17-weak-birthday, W2-pr17-weak-months)
+survived every suite: B1-pr26-alone
+# exit: 0
+
+## 2. Tests failed per suite (tests run / failed), and the first reason, from each suite's output
+control                unit 24/0   telem 67/0   
+P1-months-as-years     unit 24/1   telem 67/28  java.lang.AssertionError: The pet Rex's details on the page are not what the scenario states.
+P2-birthday-early      unit 24/1   telem 67/4   java.lang.AssertionError: The pet Tom's details on the page are not what the scenario states.
+P3-future-birth        unit 24/0   telem 67/1   java.lang.AssertionError: The pet Soon's details on the page are not what the scenario states.
+T1-forms-swapped       unit 24/0   telem 67/63  java.lang.AssertionError: The pet Leo's details on the page are not what the scenario states.
+T2-one-year-as-months  unit 24/0   telem 67/8   java.lang.AssertionError: The pet Rex's details on the page are not what the scenario states.
+T3-wrong-label         unit 24/0   telem 67/63  java.lang.AssertionError: The pet Leo's details on the page are not what the scenario states.
+C1-system-clock        unit 24/0   telem 67/62  java.lang.AssertionError: The pet Leo's details on the page are not what the scenario states.
+B1-pr26-alone          unit 24/0   telem 67/0   
+B2-pr26-german-gone    unit 24/0   telem 67/6   java.lang.AssertionError: The pet Leo's details on the page are not what the scenario states.
+B3-german-gone         unit 24/1   telem 67/6   java.lang.AssertionError: The pet Leo's details on the page are not what the scenario states.
+B4-spanish-english     unit 24/0   telem 67/3   java.lang.AssertionError: The pet Leo's details on the page are not what the scenario states.
+B5-german-singular     unit 24/0   telem 67/1   java.lang.AssertionError: The pet Tom's details on the page are not what the scenario states.
+B6-japanese-label      unit 24/0   telem 67/1   java.lang.AssertionError: The pet Leo's details on the page are not what the scenario states.
+W1-pr17-weak-birthday  unit 24/0   telem 67/4   java.lang.AssertionError: The pet Tom's details on the page are not what the scenario states.
+W2-pr17-weak-months    unit 24/0   telem 67/28  java.lang.AssertionError: The pet Rex's details on the page are not what the scenario states.
+
+## 3. Self-checks: each harness guard removed in turn
+probe 3 mutant(s) on 1a9c58601a06, suites telem, selfchecks
+control        telem passed (16 s)  selfchecks passed (10 s)  Nothing planted
+S1-right-value telem survived (12 s)  selfchecks killed (11 s)  The wrong-value self-check is given the right age, so it passes
+S2-no-network-block telem survived (15 s)  selfchecks killed (10 s)  The network block is never installed
+S3-no-unowned-check telem survived (15 s)  selfchecks killed (10 s)  The After hook skips the unowned check, as if every scenario had failed
+telem: killed 0 of 3; the only suite to kill 0
+selfchecks: killed 3 of 3; the only suite to kill 3 (S1-right-value, S2-no-network-block, S3-no-unowned-check)
+survived every suite: none
+# exit: 0
+
+## 4. PIT 1.30.2 (pitest-junit5-plugin 1.2.3) on Pet and OwnerController, 47 bytecode mutants, run in a throwaway copy whose pom.xml alone has the plugin
+unit:  37 KILLED; 4 NO_COVERAGE; 6 SURVIVED; on Pet.getAge and OwnerController.showOwner:  8 KILLED;
+telem:  12 KILLED; 32 NO_COVERAGE; 3 SURVIVED; on Pet.getAge and OwnerController.showOwner:  8 KILLED;
+killed by Telem and not by the unit tests: OwnerController.findOwner line 80 (null return), Pet.getBirthDate (null return), Pet.getType (null return)
+Telem drives only the owner page, so 32 mutants, nearly all in the other OwnerController handlers, had no Telem coverage.
+PIT mutates Java bytecode only. 9 of the 15 planted changes above (T1-T3, B1-B6) are in the template, the bundles or a test file, which PIT cannot express.

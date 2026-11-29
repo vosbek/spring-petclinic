@@ -1,0 +1,42 @@
+# smoke check of the preview, candidate 1a9c58601a063ceb308505b2ca1475e1675624db, at 2026-11-29T03:34:29Z
+# GET https://factory-petclinic-chg-0001.fly.dev/actuator/health
+{"groups":["liveness","readiness"],"status":"UP"}
+# http 200
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1
+# http 200, 4231 bytes
+# the Age lines on the page:
+111:          <dt>Age</dt>
+112-          <dd>16 years</dd>
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1?lang=de
+# http 200
+111:          <dt>Alter</dt>
+112-          <dd>16 Jahre</dd>
+# Leo shows 16 years, and 16 Jahre in German: yes
+# exit: 0
+
+# INV-01: the owner page of the candidate on the preview against production (base 91f728b), at 2026-11-29T03:35:07Z
+# diff owners-1-production.html owners-1-preview.html
+# exit: 0 (0 means the same bytes)
+014f702a4b0337173f858e40945afc0debfb40a475529f6cedd666498b056288 *owners-1-production.html
+014f702a4b0337173f858e40945afc0debfb40a475529f6cedd666498b056288 *owners-1-preview.html
+
+# kind: rollback
+# app: factory-petclinic-chg-0001
+# from: v2, candidate 1a9c58601a063ceb308505b2ca1475e1675624db, image deployment-01M8JNRSR1FNT47VGH8J7WCY38
+# to: the image of v1, base 91f728bfeb9908174ab31d676c12d02049897025
+# command: fly deploy --app factory-petclinic-chg-0001 --image registry.fly.io/factory-petclinic-chg-0001:deployment-01M8JNNR85D6RGE328WMNPMQ6M --env FM_COMMIT=91f728bfeb9908174ab31d676c12d02049897025
+# started: 2026-11-29T03:35:19Z
+# deploy exit: 0
+# health UP at 2026-11-29T03:36:09Z, 50 s after the rollback started
+    "FM_COMMIT": "91f728bfeb9908174ab31d676c12d02049897025"
+# Age lines on /owners/1 after the rollback: 1
+
+# final smoke check of the preview, candidate 1a9c58601a063ceb308505b2ca1475e1675624db, at 2026-11-29T03:37:14Z
+{"groups":["liveness","readiness"],"status":"UP"}
+# http 200
+    "FM_COMMIT": "1a9c58601a063ceb308505b2ca1475e1675624db"
+# /owners/1 http 200
+          <dt>Age</dt>
+          <dd>16 years</dd>
+# same bytes as production's page: yes
+# exit: 0

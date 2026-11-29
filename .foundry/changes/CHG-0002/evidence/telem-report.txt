@@ -1,0 +1,89 @@
+# Telem report for CHG-0002, candidate 1a9c58601a063ceb308505b2ca1475e1675624db
+# 1. In CI, Java 17: Java CI with Maven, run 46220645012
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.571 s -- in org.springframework.samples.petclinic.telem.TelemOwnerRepositoryParityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.880 s -- in org.springframework.samples.petclinic.telem.TelemSelfChecksTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in org.springframework.samples.petclinic.telem.TelemCleanupIsolationTest
+[INFO] Tests run: 67, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.721 s -- in org.springframework.samples.petclinic.telem.TelemSuiteTest
+# 2. Pat's run on a clean worktree of the candidate, Java 21, ./mvnw -B verify, exit 0
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.springframework.samples.petclinic.telem.TelemCleanupIsolationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in org.springframework.samples.petclinic.telem.TelemOwnerRepositoryParityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.624 s -- in org.springframework.samples.petclinic.telem.TelemSelfChecksTest
+[INFO] Tests run: 67, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.484 s -- in org.springframework.samples.petclinic.telem.TelemSuiteTest
+# 3. The 67 scenarios of telem/features/owner-page.feature in that run, from its JUnit report (failures and errors: 0)
+passed  A person opens an owner page whose ID is not a number
+passed  A person opens the page of an owner the store does not hold
+passed  A person opens the page of an owner whose old cat is sixteen
+passed  A person opens the page while the owner store is failing
+passed  A pet born in March is shown as eight months old
+passed  A pet born this month is shown as 0 months
+passed  A pet born today is shown as 0 months
+passed  A pet one day short of one month is shown as 0 months
+passed  A pet that is one month old today is shown as 1 month
+passed  A pet that is one year old today is shown as 1 year
+passed  A pet whose birthday is today is shown at its new age
+passed  A pet whose birthday is tomorrow is shown one year younger
+passed  A pet whose first birthday is tomorrow is shown in months
+passed  A pet with no birth date and a pet born tomorrow have empty Age lines
+passed  An owner with no pets is shown with an empty pet list
+passed  Example #1.10: A person reading in tr sees the labels and both ages in that language
+passed  Example #1.1: A person reading in en sees the labels and both ages in that language
+passed  Example #1.1: In en, a pet born 2026-11-01 is shown as 0 months
+passed  Example #1.2: A person reading in de sees the labels and both ages in that language
+passed  Example #1.2: In en, a pet born 2026-10-28 is shown as 1 month
+passed  Example #1.3: A person reading in es sees the labels and both ages in that language
+passed  Example #1.3: In en, a pet born 2026-09-28 is shown as 2 months
+passed  Example #1.4: A person reading in fa sees the labels and both ages in that language
+passed  Example #1.4: In en, a pet born 2025-11-28 is shown as 1 year
+passed  Example #1.5: A person reading in hi sees the labels and both ages in that language
+passed  Example #1.5: In en, a pet born 2024-11-28 is shown as 2 years
+passed  Example #1.6: A person reading in ja sees the labels and both ages in that language
+passed  Example #1.7: A person reading in ko sees the labels and both ages in that language
+passed  Example #1.8: A person reading in pt sees the labels and both ages in that language
+passed  Example #1.9: A person reading in ru sees the labels and both ages in that language
+passed  Example #2.1: In de, a pet born 2026-11-01 is shown as 0 Monate
+passed  Example #2.2: In de, a pet born 2026-10-28 is shown as 1 Monat
+passed  Example #2.3: In de, a pet born 2026-09-28 is shown as 2 Monate
+passed  Example #2.4: In de, a pet born 2025-11-28 is shown as 1 Jahr
+passed  Example #2.5: In de, a pet born 2024-11-28 is shown as 2 Jahre
+passed  Example #3.1: In es, a pet born 2026-11-01 is shown as 0 meses
+passed  Example #3.2: In es, a pet born 2026-10-28 is shown as 1 mes
+passed  Example #3.3: In es, a pet born 2026-09-28 is shown as 2 meses
+passed  Example #3.4: In es, a pet born 2025-11-28 is shown as 1 año
+passed  Example #3.5: In es, a pet born 2024-11-28 is shown as 2 años
+passed  Example #4.1: In pt, a pet born 2026-11-01 is shown as 0 meses
+passed  Example #4.2: In pt, a pet born 2026-10-28 is shown as 1 mês
+passed  Example #4.3: In pt, a pet born 2026-09-28 is shown as 2 meses
+passed  Example #4.4: In pt, a pet born 2025-11-28 is shown as 1 ano
+passed  Example #4.5: In pt, a pet born 2024-11-28 is shown as 2 anos
+passed  Example #5.1: In hi, a pet born 2026-11-01 is shown as 0 महीने
+passed  Example #5.2: In hi, a pet born 2026-10-28 is shown as 1 महीना
+passed  Example #5.3: In hi, a pet born 2026-09-28 is shown as 2 महीने
+passed  Example #5.4: In hi, a pet born 2025-11-28 is shown as 1 वर्ष
+passed  Example #5.5: In hi, a pet born 2024-11-28 is shown as 2 वर्ष
+passed  Example #6.10: In ru, a pet born 2001-11-28 is shown as 25 лет
+passed  Example #6.11: In ru, a pet born 1995-11-28 is shown as 31 год
+passed  Example #6.12: In ru, a pet born 1994-11-28 is shown as 32 года
+passed  Example #6.13: In ru, a pet born 1991-11-28 is shown as 35 лет
+passed  Example #6.14: In ru, a pet born 1985-11-28 is shown as 41 лет
+passed  Example #6.1: In ru, a pet born 2026-11-01 is shown as 0 месяцев
+passed  Example #6.2: In ru, a pet born 2026-10-28 is shown as 1 месяц
+passed  Example #6.3: In ru, a pet born 2026-09-28 is shown as 2 месяца
+passed  Example #6.4: In ru, a pet born 2026-06-28 is shown as 5 месяцев
+passed  Example #6.5: In ru, a pet born 2025-11-28 is shown as 1 год
+passed  Example #6.6: In ru, a pet born 2024-11-28 is shown as 2 года
+passed  Example #6.7: In ru, a pet born 2021-11-28 is shown as 5 лет
+passed  Example #6.8: In ru, a pet born 2005-11-28 is shown as 21 год
+passed  Example #6.9: In ru, a pet born 2004-11-28 is shown as 22 года
+passed  On 1 March of the next year the leap-day pet is shown as 1 year
+passed  On 28 February of the next year the leap-day pet is shown in months
+passed  Several pets are listed in name order, each with its own age
+# 4. Self-checks, cleanup isolation and parity, same run
+passed  TelemSelfChecksTest.everySelfCheckFailsForItsOwnReason
+passed  TelemSelfChecksTest.everySelfCheckHasANamedReason
+passed  TelemCleanupIsolationTest.cleanupOfOneScenarioLeavesTheOtherIntact
+passed  TelemCleanupIsolationTest.anOperationTheFakeDoesNotImplementNamesItself
+passed  TelemCleanupIsolationTest.ownershipNeedsAnUnclaimedReadOfTheExactKey
+passed  TelemCleanupIsolationTest.aFakeRefusesACallOutsideAScenario
+passed  TelemOwnerRepositoryParityTest.anOwnerThatExistsIsTheSameOwnerWithPetsAndVisitsInTheSameOrder
+passed  TelemOwnerRepositoryParityTest.anOwnerThatDoesNotExistIsEmptyInBoth
+passed  TelemOwnerRepositoryParityTest.aNullIdIsRefusedTheSameWayByBoth
