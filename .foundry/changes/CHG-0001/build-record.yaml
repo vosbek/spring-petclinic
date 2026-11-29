@@ -1,14 +1,14 @@
 schema: foundry.build-record/v0
 change_id: CHG-0001
-revision: 1
+revision: 2
 repo:
   name: spring-petclinic
-  base_commit: fe1e86e144ffe0142df9ebfb1bed253df3b82096
+  base_commit: 9bc30d93fac6000e1e28c4f252c70bb9101e0d34
 author:
   name: Foundry builder, from the event log of Claude Code session c09a11a7
   kind: agent
   harness: Claude Code
-created_at: 2026-11-29T01:23:38Z
+created_at: 2026-11-29T01:25:32Z
 reads:
   - record: intent
     path: .foundry/changes/CHG-0001/intent.yaml
@@ -36,9 +36,11 @@ attempts:
     started_at: 2026-11-29T01:18:49Z
     ended_at: 2026-11-29T01:21:40Z
     outcome: candidate
-    commit: 8196a2d1b2d7dce3b38538f41daea6f2ac273dff
+    commit: abced1b4c073c0400212ec203ff5df61cd7d02c4
     note: Session c09a11a7-f98c-4380-8e06-213798986edb. 21 edits and commands passed the pre-tool hook; none was refused.
-      The agent ran PetAgeTests, OwnerControllerTests and I18nPropertiesSyncTest, which passed.
+      Rebased onto main at 9bc30d9 after the Foundry job was fixed; the candidate was
+      8196a2d1b2d7dce3b38538f41daea6f2ac273dff before the rebase, with the same change. The agent ran PetAgeTests,
+      OwnerControllerTests and I18nPropertiesSyncTest, which passed.
 hook_events:
   - at: 2026-11-29T01:18:55Z
     attempt: 1
@@ -194,7 +196,7 @@ hook_events:
       target/surefire-reports/TEST-*PetAgeTests.x
     result: allowed
 candidate:
-  commit: 8196a2d1b2d7dce3b38538f41daea6f2ac273dff
+  commit: abced1b4c073c0400212ec203ff5df61cd7d02c4
   branch: foundry/CHG-0001
   out_of_scope: []
   files_changed:
@@ -254,6 +256,6 @@ decision:
   state: go
   by: Jo
   role: Engineer (persona)
-  at: 2026-11-29T01:23:39Z
-  over_sha256: 85428d653a0966925ba6e192a2bbe6912cca06bd7e48b20df9e9910b6047f2d7
-  reason: The diff matches the map, and the agent's tests pass.
+  at: 2026-11-29T01:25:33Z
+  over_sha256: 3dabe48c3d661d9c021458ea76042841df66ce4627fbd064b7ae91b89d2dcece
+  reason: Rebased onto main; the diff outside .foundry/ is the same as before.
