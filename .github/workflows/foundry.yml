@@ -1,5 +1,5 @@
 # The control of record for Foundry changes: foundry chain verify, on every pull request to main.
-# It is a required status check on main. pull_request_target runs the job as main defines it, so a pull
+# It is a required status check on main. It needs all five records, each with a current GO. pull_request_target runs the job as main defines it, so a pull
 # request cannot change or remove it. The pull request's files are read as data; none of its code runs.
 # Foundry is checked out from vosbek/foundry at a pinned commit with a read-only deploy key.
 name: Foundry
@@ -50,7 +50,7 @@ jobs:
             echo "BLOCKED chain verify: the branch $HEAD_REF names no Foundry change. Use foundry/CHG-nnnn."
             exit 2
           fi
-          node ../foundry/packages/foundry/src/cli.ts chain verify --change "$change" --base origin/main
+          node ../foundry/packages/foundry/src/cli.ts chain verify --change "$change" --base origin/main --require all
       - name: Keep the event log
         if: always()
         uses: actions/upload-artifact@v4
