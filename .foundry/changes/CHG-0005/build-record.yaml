@@ -1,0 +1,53 @@
+schema: foundry.build-record/v0
+change_id: CHG-0005
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 9b6c20ff6295141152543115dd7dd1d7996cbabd
+created_at: 2026-11-29T18:55:23Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0005/intent.yaml
+    revision: 1
+    sha256: 31ecabcc316ef99661e9d1942c4f4106461e77848d3654076aca2bce4cda35f5
+  - record: codebase-map
+    path: .foundry/changes/CHG-0005/codebase-map.yaml
+    revision: 1
+    sha256: 7fea57e32875d2a9adee6cdbfd0d141ce4241d0fa65abb94c6db99c838f683e4
+author:
+  name: Foundry builder, for the persona Jo
+  kind: agent
+  harness: Claude Code
+harness:
+  name: Claude Code
+  version: not recorded
+  model: claude-opus-5-5, a subagent of the Foundry builder session
+playbook:
+  id: codeowners, by hand
+  version: 0.0.0
+workspace:
+  kind: worktree
+  isolation: trusted-local
+attempts:
+  - n: 1
+    started_at: 2026-11-29T18:55:05Z
+    ended_at: 2026-11-29T18:55:11Z
+    outcome: candidate
+    commit: b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079
+    note: Six lines written by the builder with a here-document and committed as the GitHub App foundry-builder-vosbek
+      (author and committer foundry-builder-vosbek[bot]). No agent session under the Foundry hooks, so no hook events.
+hook_events: []
+candidate:
+  commit: b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079
+  branch: foundry/CHG-0005
+  out_of_scope: []
+  files_changed:
+    - path: .github/CODEOWNERS
+      insertions: 6
+      deletions: 0
+egress: []
+limitations:
+  - "No agent session: the file is six lines made by hand. The build record names no hook events for that reason."
+  - The persona Jo is named here; the commits are authored by the App, which is the identity that acts on GitHub at M2.
+decision:
+  state: pending
