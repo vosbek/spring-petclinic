@@ -49,4 +49,9 @@ egress: []
 limitations:
   - "No agent session: the change is one line made by hand. The build record names no hook events for that reason."
 decision:
-  state: pending
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T04:47:59Z
+  over_sha256: 2e5bba78a147d1ab3ebddb148da0b936265143ad4297cd8d184df18c19aab4fc
+  reason: One line, the value of FOUNDRY_COMMIT; the candidate's diff outside .foundry/ is that line alone.
