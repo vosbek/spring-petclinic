@@ -158,4 +158,10 @@ gaps:
   - Finding 3 (an unreadable scope blob) is not shown on the fork; Foundry's package tests at e0ddb83 cover it.
   - The machine paths in CHG-0002's build record are out of scope here (intent non_goals).
 decision:
-  state: pending
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T04:53:31Z
+  over_sha256: 6572637ad6afe57e5713af7856d3138a024ede10feafb20c187bcfeab96d9c2e
+  reason: "Same verdicts at both pins on PR #27 and #28; the new pin refuses findings 1 and 2 where the old one did not;
+    one line changes; the preview at the candidate is healthy and the same bytes as production."
