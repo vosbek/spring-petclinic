@@ -15,10 +15,13 @@
  */
 package org.springframework.samples.petclinic.owner;
 
+import java.time.Clock;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -52,8 +55,17 @@ class OwnerController {
 
 	private final OwnerRepository owners;
 
-	public OwnerController(OwnerRepository owners) {
+	private final Clock clock;
+
+	/**
+	 * Creates the controller.
+	 * @param owners the owner store
+	 * @param clock the clock that gives today's date for the owner page; the system clock
+	 * in the default time zone when no {@link Clock} bean is supplied
+	 */
+	public OwnerController(OwnerRepository owners, ObjectProvider<Clock> clock) {
 		this.owners = owners;
+		this.clock = clock.getIfAvailable(Clock::systemDefaultZone);
 	}
 
 	@InitBinder
@@ -182,6 +194,7 @@ class OwnerController {
 		Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
 				"Owner not found with id: " + ownerId + ". Please ensure the ID is correct "));
 		mav.addObject(owner);
+		mav.addObject("today", LocalDate.now(this.clock));
 		return mav;
 	}
 

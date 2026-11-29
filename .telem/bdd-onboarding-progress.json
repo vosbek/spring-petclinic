@@ -1,0 +1,20 @@
+{
+  "pluginVersion": "0.1.0",
+  "phase": "flows",
+  "bootstrap": {
+    "done": true,
+    "report": "src/test/telem/BOOTSTRAP-REPORT.md"
+  },
+  "flowsCompleted": [
+    {
+      "flow": "owner-page",
+      "entry": "GET /owners/{ownerId}",
+      "handler": "OwnerController.showOwner",
+      "template": "owners/ownerDetails.html",
+      "feature": "src/test/resources/telem/features/owner-page.feature",
+      "notes": "src/test/telem/flows/owner-page.implementation-notes.md",
+      "change": "CHG-0002"
+    }
+  ],
+  "flowsPending": []
+}
