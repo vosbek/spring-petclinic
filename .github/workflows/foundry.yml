@@ -1,0 +1,60 @@
+# The control of record for Foundry changes: foundry chain verify, on every pull request to main.
+# It is a required status check on main. pull_request_target runs the job as main defines it, so a pull
+# request cannot change or remove it. The pull request's files are read as data; none of its code runs.
+# Foundry is checked out from vosbek/foundry at a pinned commit with a read-only deploy key.
+name: Foundry
+
+on:
+  pull_request_target:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: foundry chain verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FOUNDRY_COMMIT: 675557060cefd11bf776505742cffdf3b4cae64e
+    steps:
+      - name: Check out Foundry at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: vosbek/foundry
+          ref: ${{ env.FOUNDRY_COMMIT }}
+          ssh-key: ${{ secrets.FOUNDRY_DEPLOY_KEY }}
+          path: foundry
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Install Foundry's pinned packages
+        working-directory: foundry/packages/foundry
+        run: npm ci --omit=dev --ignore-scripts
+      - name: Check out the pull request with its history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: target
+          persist-credentials: false
+      - name: foundry chain verify
+        working-directory: target
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          change=$(printf '%s' "$HEAD_REF" | sed -nE 's#^foundry/(CHG-[0-9]{4})([-/].*)?$#\1#p')
+          if [ -z "$change" ]; then
+            echo "BLOCKED chain verify: the branch $HEAD_REF names no Foundry change. Use foundry/CHG-nnnn."
+            exit 2
+          fi
+          node ../foundry/packages/foundry/src/cli.ts chain verify --change "$change" --base origin/main
+      - name: Keep the event log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundry-events
+          path: target/.foundry/log/
+          if-no-files-found: ignore

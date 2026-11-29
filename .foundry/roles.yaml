@@ -1,0 +1,18 @@
+# Who may decide on which record. Read from the base branch, so a change cannot edit its own approvers.
+# A person marked "persona: true" is a name played by someone else. Their decisions are shown as such.
+# At M1 all three are personas from plan/DEMO.md, played by the Foundry builder. The production release
+# itself is approved by the owner in GitHub, in the environment "production", and not here.
+version: 1
+people:
+  - name: Rosa
+    role: Requester
+    may_decide: [intent]
+    persona: true
+  - name: Jo
+    role: Engineer
+    may_decide: [codebase-map, build-record]
+    persona: true
+  - name: Pat
+    role: Releaser
+    may_decide: [evidence, change-impact]
+    persona: true

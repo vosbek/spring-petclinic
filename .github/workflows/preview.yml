@@ -1,0 +1,33 @@
+# Deploys one commit to the preview app of change CHG-0001, factory-petclinic-chg-0001. Run by hand.
+# FLY_PREVIEW_TOKEN is a deploy token for that app alone. Production is deploy.yml, and nothing here touches it.
+name: Preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit to deploy to the preview app
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-chg-0001
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy to preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy the commit to factory-petclinic-chg-0001
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_PREVIEW_TOKEN }}
+        run: flyctl deploy --remote-only --app factory-petclinic-chg-0001 --env FM_COMMIT="$(git rev-parse HEAD)"
