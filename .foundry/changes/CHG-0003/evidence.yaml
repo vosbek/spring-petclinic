@@ -1,0 +1,44 @@
+schema: foundry.evidence/v0
+change_id: CHG-0003
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: fe844276e88dab5112cd2257bb0c670da55b4f55
+created_at: 2026-11-29T04:08:16Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0003/intent.yaml
+    revision: 1
+    sha256: 908db401d3af4ac60bffe389d35caa273e7a8ee40e6460bf3abe5db8c5190e23
+  - record: codebase-map
+    path: .foundry/changes/CHG-0003/codebase-map.yaml
+    revision: 1
+    sha256: b57c44d6f10cb795a994a7079c9419ba19f7057feca326b3664c3e74693fec8f
+  - record: build-record
+    path: .foundry/changes/CHG-0003/build-record.yaml
+    revision: 1
+    sha256: e17101513c12607a463e17fa9f021fd87ed66b04eb50afbaac4c8f23338e196a
+author:
+  name: Foundry builder, as checker Pat
+  kind: agent
+  harness: Claude Code
+candidate_commit: c8d266a96aa4b2c920f74af2c4d88f52bba66f15
+runner:
+  identity: "None: no suite was run for the broken case"
+  isolation: trusted-local
+layers:
+  - id: compile
+    name: Compile and style
+    proves: "Nothing here: not run."
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-run
+    reason: The broken case of M1-T3 needs only a record with no telem layer; CI runs the build on the pull request anyway.
+requirement_matrix:
+  - id: AC-01
+    layers: []
+    status: unproven
+gaps:
+  - "No telem layer, on purpose: that is what the required job must refuse."
+decision:
+  state: pending
