@@ -1,0 +1,41 @@
+# Scope and diff of CHG-0005, at 2026-11-29T18:58:11Z. git version 2.51.0.windows.1.
+
+$ git ls-tree -r --name-only 9b6c20ff6295141152543115dd7dd1d7996cbabd -- CODEOWNERS .github/CODEOWNERS docs/CODEOWNERS
+# (nothing above means the base has no CODEOWNERS in any of the three places GitHub reads)
+
+$ git diff --stat 9b6c20ff6295141152543115dd7dd1d7996cbabd b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079 -- . ":(exclude).foundry"
+ .github/CODEOWNERS | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+$ git diff 9b6c20ff6295141152543115dd7dd1d7996cbabd b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079 -- . ":(exclude).foundry"
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+new file mode 100644
+index 0000000..74063ba
+--- /dev/null
++++ b/.github/CODEOWNERS
+@@ -0,0 +1,6 @@
++# Who must review a change to the files that decide how every other change in this fork is checked
++# (spec/bootstrap.md in vosbek/foundry). It takes effect when the ruleset on main requires review from code owners.
++/.github/workflows/ @vosbek
++/.github/CODEOWNERS @vosbek
++/.foundry/roles.yaml @vosbek
++/.telem/scope.yaml @vosbek
+
+# INV-01 and INV-02: no application file, build file, workflow, roles.yaml or scope.yaml changes.
+$ git diff --quiet 9b6c20ff6295141152543115dd7dd1d7996cbabd b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079 -- src pom.xml build.gradle Dockerfile fly.toml .github/workflows .foundry/roles.yaml .telem
+# exit: 0 (0 means no difference)
+
+# .telem/scope.yaml on the base lists three folders under src/; .github/CODEOWNERS is under none, so rule evidence.telem asks nothing of this change.
+  - src/main/java/org/springframework/samples/petclinic/owner/
+  - src/main/resources/templates/owners/
+  - src/main/resources/messages/
+
+# AC-01: GitHub's reading of CODEOWNERS, as the App foundry-builder-vosbek (Contents read).
+$ gh api "repos/vosbek/spring-petclinic/codeowners/errors?ref=b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079"
+{"errors":[]}
+# exit: 0
+# The same call on the base, which has no CODEOWNERS, for contrast:
+$ gh api "repos/vosbek/spring-petclinic/codeowners/errors?ref=9b6c20ff6295141152543115dd7dd1d7996cbabd"
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#list-codeowners-errors","status":"404"}gh: Not Found (HTTP 404)
+
+# exit: 1

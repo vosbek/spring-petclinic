@@ -1,0 +1,19 @@
+# candidate smoke check of the preview, expecting b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079, at 2026-11-29T18:59:46Z
+# GET https://factory-petclinic-chg-0001.fly.dev/actuator/health
+{"groups":["liveness","readiness"],"status":"UP"}
+# http 200
+# fly config show -a factory-petclinic-chg-0001 | grep FM_COMMIT
+    "FM_COMMIT": "b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079"
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1
+# http 200, 4231 bytes
+111:          <dt>Age</dt>
+112-          <dd>16 years</dd>
+# GET https://factory-petclinic-chg-0001.fly.dev/owners/1?lang=de
+# http 200
+111:          <dt>Alter</dt>
+112-          <dd>16 Jahre</dd>
+# INV-01: the preview's /owners/1 against production's (9b6c20f), read now
+014f702a4b0337173f858e40945afc0debfb40a475529f6cedd666498b056288 *owners-1-preview-candidate.html
+014f702a4b0337173f858e40945afc0debfb40a475529f6cedd666498b056288 *owners-1-production-now.html
+# cmp exit: 0 (0 means the same bytes)
+# checks failed: 0 of 5

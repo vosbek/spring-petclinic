@@ -1,0 +1,163 @@
+schema: foundry.evidence/v0
+change_id: CHG-0005
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 9b6c20ff6295141152543115dd7dd1d7996cbabd
+author:
+  name: Foundry builder, as checker Pat, from GitHub's reading of the file, an owner coverage check on the candidate's
+    tree, the diff and the preview
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-29T19:03:01Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0005/intent.yaml
+    revision: 1
+    sha256: 31ecabcc316ef99661e9d1942c4f4106461e77848d3654076aca2bce4cda35f5
+  - record: codebase-map
+    path: .foundry/changes/CHG-0005/codebase-map.yaml
+    revision: 1
+    sha256: 7fea57e32875d2a9adee6cdbfd0d141ce4241d0fa65abb94c6db99c838f683e4
+  - record: build-record
+    path: .foundry/changes/CHG-0005/build-record.yaml
+    revision: 1
+    sha256: be73ed6c04dc58bed9a3bb31b9df3757ee09aefd87e43c3707266b7bea4e558e
+candidate_commit: b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079
+runner:
+  identity: "The builder's machine: Node v22.23.4, git 2.51.0, a fresh clone of the fork; GitHub's API read as the App
+    foundry-builder-vosbek. The preview deploys ran on GitHub Actions in the fork, workflow Preview"
+  isolation: trusted-local
+layers:
+  - id: codeowners-errors
+    name: GitHub reads the file without errors
+    proves: 'GET /repos/vosbek/spring-petclinic/codeowners/errors at the candidate returns {"errors":[]}: every line parses
+      and @vosbek is an owner GitHub accepts for this repository. The same call at the base returns 404, because the
+      base has no CODEOWNERS.'
+    does_not_prove: Which files each line matches, or that GitHub holds a pull request for the owner's review. That needs
+      the ruleset's code-owner rule (Step B), after this merge.
+    stage: pull-request
+    tool: GitHub REST API
+    command: gh api "repos/vosbek/spring-petclinic/codeowners/errors?ref=b4d0363d4b6ae07cf0435aee7e1005d5b6aeb079", run as
+      the App
+    status: passed
+    counts:
+      errors: 0
+    requirements:
+      - AC-01
+    artifacts:
+      - path: .foundry/changes/CHG-0005/evidence/scope-and-diff.txt
+        sha256: 2f62f8be2f928d10bad0df5c545440a7757d1002ef9bd7d58f963f481fa29f31
+  - id: owner-coverage
+    name: Who owns each file in the candidate's tree
+    proves: "Over the 215 files of the candidate's tree, the last matching line winning: the file has exactly the four lines
+      of spec/bootstrap.md's table, each owned by @vosbek alone; each line matches at least one file; the 9 files under
+      them (six workflows, CODEOWNERS, roles.yaml, scope.yaml) are owned by @vosbek alone; the other 206 have no owner."
+    does_not_prove: GitHub's own matching. The check implements only anchored literal paths and directories, the forms the
+      file uses, and is BLOCKED (exit 2) on any other form rather than guess.
+    stage: pull-request
+    tool: codeowners-check.mjs, the builder's script
+    command: bash co-coverage.sh, the builder's script; its commands and outputs are in the artifact
+    status: passed
+    counts:
+      files: 215
+      protected_files: 9
+      negative_controls: 4
+    requirements:
+      - AC-02
+    negative_control:
+      what: Four broken copies of the file, never committed. The scope.yaml line left out, roles.yaml misspelt as roles.yml,
+        and a later line giving .github/ to the App are each refused (exit 1, with the files they leave or take). A
+        wildcard line is BLOCKED (exit 2).
+      status: failed-as-expected
+    artifacts:
+      - path: .foundry/changes/CHG-0005/evidence/owner-coverage.txt
+        sha256: 887161ff7fefa8f7fbea1889ba10b53169c8e7de9a16f19d917f370df01fd357
+  - id: diff
+    name: The diff outside .foundry/
+    proves: One new file, .github/CODEOWNERS, six lines. Nothing under src/, no build file, Dockerfile or fly.toml, no
+      workflow, and .foundry/roles.yaml and .telem/ are unchanged. The base has no CODEOWNERS in any place GitHub reads.
+    does_not_prove: Anything about behaviour.
+    stage: pull-request
+    tool: git
+    command: git diff 9b6c20f b4d0363 -- . ':(exclude).foundry'; git diff --quiet 9b6c20f b4d0363 -- src pom.xml
+      build.gradle Dockerfile fly.toml .github/workflows .foundry/roles.yaml .telem
+    status: passed
+    requirements:
+      - INV-01
+      - INV-02
+    artifacts:
+      - path: .foundry/changes/CHG-0005/evidence/scope-and-diff.txt
+        sha256: 2f62f8be2f928d10bad0df5c545440a7757d1002ef9bd7d58f963f481fa29f31
+  - id: telem
+    name: Telem flows
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-applicable
+    reason: .telem/scope.yaml on the base lists three folders under src/. The change touches only .github/CODEOWNERS, so
+      rule evidence.telem asks for no telem layer (scope-and-diff.txt).
+  - id: compile
+    name: Compile and unit tests
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-run
+    reason: No application code changes (layer diff). The builder ran no build for this record. The fork's Maven and Gradle
+      workflows run on the pull request, and the deploy workflow runs ./mvnw -B verify before production.
+  - id: preview-smoke
+    name: Preview smoke check
+    proves: "The candidate's commit, deployed to the preview app by the fork's Preview workflow, is healthy: health UP,
+      FM_COMMIT the candidate, the owner page in English and German shows Leo at 16 years, and its /owners/1 is the same
+      bytes as production's at the base (INV-01)."
+    does_not_prove: Anything about production.
+    stage: before-release
+    tool: curl and fly
+    command: co-smoke.sh, the builder's script; its commands and outputs are in the artifact
+    status: passed
+    counts:
+      checks: 5
+      failed: 0
+    requirements:
+      - INV-01
+    artifacts:
+      - path: .foundry/changes/CHG-0005/evidence/preview-smoke.txt
+        sha256: 249f75686d33bd1919ec932c0bd33d38043ae7f8d404dd785ccc59831d2d18c9
+  - id: code-owner-review
+    name: GitHub holds a change to a listed path for the owner's review
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: after-merge
+    status: not-run
+    reason: It needs the file on main and the owner's Step B, "Require review from Code Owners" in the ruleset. The next
+      change to a listed path shows it.
+requirement_matrix:
+  - id: AC-01
+    layers:
+      - codeowners-errors
+    status: proven
+  - id: AC-02
+    layers:
+      - owner-coverage
+    status: proven
+  - id: INV-01
+    layers:
+      - diff
+      - preview-smoke
+    status: proven
+  - id: INV-02
+    layers:
+      - diff
+    status: proven
+gaps:
+  - The file holds no merge until the owner's Step B; that GitHub then holds a change to a listed path is unshown.
+  - The owner coverage check is the builder's own matcher, for the two pattern forms the file uses, not GitHub's.
+decision:
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-29T19:03:09Z
+  over_sha256: 3bc1f3b3a9dbb7e7ffaa7d6df3f42fac9de205701b5dda81c20f47db2fb2eb02
+  reason: GitHub reads the file with no errors; the four lines own the nine protected files and nothing else, and four
+    broken copies are refused; one new file changes; the preview at the candidate is healthy and the same bytes as
+    production.

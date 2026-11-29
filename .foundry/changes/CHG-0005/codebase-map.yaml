@@ -1,0 +1,92 @@
+schema: foundry.codebase-map/v0
+change_id: CHG-0005
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 9b6c20ff6295141152543115dd7dd1d7996cbabd
+created_at: 2026-11-29T18:55:01Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0005/intent.yaml
+    revision: 1
+    sha256: 31ecabcc316ef99661e9d1942c4f4106461e77848d3654076aca2bce4cda35f5
+author:
+  name: Foundry builder, for the persona Jo
+  kind: agent
+  harness: Claude Code
+snapshot:
+  commit: 9b6c20ff6295141152543115dd7dd1d7996cbabd
+  methods:
+    - git
+    - search
+    - manual
+areas:
+  - id: ci
+    name: GitHub Actions workflows and repository settings files
+    paths:
+      - .github/
+    summary: "Seven files: dco.yml and six workflows. foundry.yml is the required job, foundry chain verify, on
+      pull_request_target, so the job a pull request gets is the one on main. There is no CODEOWNERS file today, in
+      .github/, the root or docs/."
+    provenance: observed
+  - id: control-files
+    name: The files the Foundry job reads from the base
+    paths:
+      - .foundry/roles.yaml
+      - .telem/scope.yaml
+    summary: roles.yaml names who may decide on which record; scope.yaml names the behaviour paths that need a telem layer.
+      Both are read from the base branch, so a change cannot edit its own approvers or its own scope.
+    provenance: observed
+touches:
+  - path: .github/CODEOWNERS
+    change: add
+    why: "New file: a short comment, then four lines naming @vosbek for /.github/workflows/, /.github/CODEOWNERS,
+      /.foundry/roles.yaml and /.telem/scope.yaml."
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .github/workflows/
+    change: read-only
+    why: Owned by the new file; not changed.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .foundry/roles.yaml
+    change: read-only
+    why: Owned by the new file; not changed.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .telem/scope.yaml
+    change: read-only
+    why: Owned by the new file; not changed.
+    requirements:
+      - REQ-01
+    provenance: observed
+dependents:
+  - path: "GitHub ruleset 28316352, 'Foundry: chain verify is required on main'"
+    relation: Today it requires the status check foundry chain verify and nothing else, read through the API on 2026-11-29.
+      From the base branch's CODEOWNERS, GitHub requests the owner's review on a pull request that touches a listed
+      path, and blocks the merge on it only when a rule asks for code-owner review. Until the owner's Step B adds that
+      rule, the file changes no merge.
+    provenance: observed
+  - path: GitHub environment production
+    relation: The deploy waits for the owner as its required reviewer. CODEOWNERS does not touch it.
+    provenance: observed
+existing_tests: []
+unknowns:
+  - text: Whether GitHub holds the next pull request that touches a listed path until the owner reviews it.
+    why: That needs Step B, the ruleset's "Require review from Code Owners", which comes after this merge. It is seen on the
+      next change to a listed path, not on this one; this pull request's base has no CODEOWNERS.
+coverage:
+  files_total: 10
+  files_scanned: 10
+  not_scanned: []
+decision:
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T18:55:02Z
+  over_sha256: 7fea57e32875d2a9adee6cdbfd0d141ce4241d0fa65abb94c6db99c838f683e4
+  reason: One new file under .github/; the four paths it names are marked read-only, so the chain refuses any change to
+    them here.

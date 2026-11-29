@@ -1,0 +1,6 @@
+# Who must review a change to the files that decide how every other change in this fork is checked
+# (spec/bootstrap.md in vosbek/foundry). It takes effect when the ruleset on main requires review from code owners.
+/.github/workflows/ @vosbek
+/.github/CODEOWNERS @vosbek
+/.foundry/roles.yaml @vosbek
+/.telem/scope.yaml @vosbek
