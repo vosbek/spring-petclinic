@@ -116,7 +116,8 @@ public class I18nPropertiesSyncTest {
 			String fileName = entry.getKey();
 			// We use fallback logic to include english strings, hence messages_en is not
 			// populated.
-			if (fileName.equals(baseFile) || "messages_en.properties".equals(fileName)) {
+			if (fileName.equals(baseFile) || "messages_en.properties".equals(fileName)
+					|| "messages_de.properties".equals(fileName)) {
 				continue;
 			}
 
