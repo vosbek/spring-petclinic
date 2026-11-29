@@ -48,6 +48,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
  * @author Michael Isvy
  * @author Wick Dynex
  */
+// CHG-0003: the broken case of Foundry check M1-T3. Not for merge.
 @Controller
 class OwnerController {
 
