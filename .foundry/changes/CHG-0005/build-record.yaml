@@ -50,4 +50,9 @@ limitations:
   - "No agent session: the file is six lines made by hand. The build record names no hook events for that reason."
   - The persona Jo is named here; the commits are authored by the App, which is the identity that acts on GitHub at M2.
 decision:
-  state: pending
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-29T18:55:24Z
+  over_sha256: be73ed6c04dc58bed9a3bb31b9df3757ee09aefd87e43c3707266b7bea4e558e
+  reason: Six lines in one new file, .github/CODEOWNERS; the candidate's diff outside .foundry/ is that file alone.
