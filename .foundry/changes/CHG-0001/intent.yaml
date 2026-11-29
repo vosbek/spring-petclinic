@@ -1,0 +1,87 @@
+schema: foundry.intent/v0
+change_id: CHG-0001
+revision: 2
+repo:
+  name: spring-petclinic
+  base_commit: fe1e86e144ffe0142df9ebfb1bed253df3b82096
+author:
+  name: Foundry builder, for the persona Rosa
+  kind: agent
+  harness: Claude Code
+created_at: '2026-11-29T01:16:18Z'
+reads: []
+title: Show each pet's age on the owner page
+problem: Front-desk staff work out a pet's age from its birth date by hand, many times a day.
+sources:
+  - kind: ticket
+    ref: .foundry/changes/CHG-0001/sources/ticket.md
+    sha256: d163b98322191f5afd21917507dc25a230daabe7af38b7918d2db318c2c7be79
+    summary: 'Request from clinic operations: show the age next to the birth date.'
+  - kind: code
+    ref: src/main/resources/templates/owners/ownerDetails.html
+    summary: The owner page, where each pet's birth date is shown.
+playback:
+  text: On the owner page, each pet shows its age next to its birth date. Age is whole years; under one year it is months.
+    It is worked out when the page is shown, so nothing new is stored. The label is translated wherever the app is.
+  written_by:
+    name: Foundry builder, a Claude Code session
+    kind: agent
+    harness: Claude Code
+  status: confirmed
+  confirmed_by: Rosa
+  confirmed_at: '2026-11-29T01:16:18Z'
+  corrections:
+    - by: Rosa
+      was: Age is shown in whole years.
+      now: Under one year, age is shown in months.
+    - by: Jo
+      was: Age is saved with the pet.
+      now: Age is computed when the page is shown; nothing is stored.
+requirements:
+  - id: REQ-01
+    text: The owner page shows each pet's age beside its birth date.
+    acceptance:
+      - id: AC-01
+        given: the pet Leo, born 2010-09-07, and today is 2026-11-28
+        when: a person opens the owner page
+        then: the page shows the age as 16 years
+      - id: AC-02
+        given: a pet born 2026-03-15, and today is 2026-11-28
+        when: a person opens the owner page
+        then: the page shows the age as 8 months
+      - id: AC-03
+        given: a pet born 2010-11-29, and today is 2026-11-28, the day before its birthday
+        when: a person opens the owner page
+        then: the page shows the age as 15 years
+  - id: REQ-02
+    text: The age label exists in every language the app ships.
+    acceptance:
+      - id: AC-04
+        given: the eleven message bundles under src/main/resources/messages/
+        when: the build runs
+        then: every bundle has the age keys and the bundle sync test passes
+invariants:
+  - id: INV-01
+    text: No stored data changes. Files under src/main/resources/db/ are untouched.
+non_goals:
+  - Age on the visit form.
+  - Reminders based on age.
+  - Storing age in the database.
+open_questions:
+  - id: Q-01
+    text: How is a pet under one year shown?
+    required: true
+    resolved: true
+    answer: In months.
+    answered_by: Rosa
+  - id: Q-02
+    text: Should the pet list on the vets page also show age?
+    required: false
+    resolved: false
+decision:
+  state: go
+  by: Rosa
+  role: Requester (persona)
+  at: 2026-11-29T01:16:19Z
+  over_sha256: 4122a1213836dc1fd50ae931a2bc7552bdbed65737210ca45f6b9c5a71dc7771
+  reason: The playback says what I asked for, with both corrections.
