@@ -48,7 +48,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:53:28Z
     attempt: 1
@@ -56,7 +56,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:53:30Z
     attempt: 1
@@ -64,7 +64,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:53:33Z
     attempt: 1
@@ -72,7 +72,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:53:35Z
     attempt: 1
@@ -80,7 +80,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:53:48Z
     attempt: 1
@@ -88,7 +88,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:53:56Z
     attempt: 1
@@ -96,7 +96,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:54:02Z
     attempt: 1
@@ -104,7 +104,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:54:04Z
     attempt: 1
@@ -112,7 +112,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:55:07Z
     attempt: 1
@@ -120,7 +120,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:55:12Z
     attempt: 1
@@ -128,7 +128,7 @@ hook_events:
     rule: chain.role
     action: command
     target: grep -E "Tests run|BUILD|ERROR"
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dff
+      "<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dff
     result: allowed
   - at: 2026-11-29T02:56:58Z
     attempt: 1
@@ -136,7 +136,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:57:09Z
     attempt: 1
@@ -144,7 +144,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:57:23Z
     attempt: 1
@@ -152,7 +152,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:57:42Z
     attempt: 1
@@ -168,7 +168,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T02:58:03Z
     attempt: 1
@@ -312,7 +312,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:05:34Z
     attempt: 1
@@ -320,7 +320,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:05:50Z
     attempt: 1
@@ -336,7 +336,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:06:34Z
     attempt: 1
@@ -344,7 +344,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:07:33Z
     attempt: 1
@@ -359,7 +359,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:07:54Z
     attempt: 1
@@ -367,7 +367,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:08:08Z
     attempt: 1
@@ -389,7 +389,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:08:49Z
     attempt: 1
@@ -397,7 +397,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:08:57Z
     attempt: 1
@@ -405,7 +405,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:09:22Z
     attempt: 1
@@ -413,7 +413,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:09:27Z
     attempt: 1
@@ -456,7 +456,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:11:11Z
     attempt: 1
@@ -464,7 +464,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:11:34Z
     attempt: 1
@@ -472,7 +472,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:11:58Z
     attempt: 1
@@ -480,7 +480,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:12:08Z
     attempt: 1
@@ -496,7 +496,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:12:58Z
     attempt: 1
@@ -540,7 +540,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cat
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/bucuws1je.outp
+      "<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/bucuws1je.outp
     result: allowed
   - at: 2026-11-29T03:14:06Z
     attempt: 1
@@ -579,7 +579,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:14:50Z
     attempt: 1
@@ -587,7 +587,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:14:57Z
     attempt: 1
@@ -603,7 +603,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cat
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.outp
+      "<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.outp
     result: allowed
   - at: 2026-11-29T03:15:29Z
     attempt: 1
@@ -618,7 +618,7 @@ hook_events:
     rule: chain.role
     action: command
     target: tail -25
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/bxylt8hn1
+      "<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/bxylt8hn1
     result: allowed
   - at: 2026-11-29T03:15:39Z
     attempt: 1
@@ -634,7 +634,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:16:16Z
     attempt: 1
@@ -642,7 +642,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cat
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.outp
+      "<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.outp
     result: allowed
   - at: 2026-11-29T03:16:23Z
     attempt: 1
@@ -650,14 +650,14 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:16:32Z
     attempt: 1
     hook: pre-tool
     rule: chain.role
     action: command
-    target: f="C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.output
+    target: f="<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.output
     result: allowed
   - at: 2026-11-29T03:16:36Z
     attempt: 1
@@ -665,28 +665,28 @@ hook_events:
     rule: chain.role
     action: command
     target: tail -f
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.
+      "<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.
     result: allowed
   - at: 2026-11-29T03:16:41Z
     attempt: 1
     hook: pre-tool
     rule: chain.role
     action: command
-    target: f="C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.output
+    target: f="<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.output
     result: allowed
   - at: 2026-11-29T03:16:45Z
     attempt: 1
     hook: pre-tool
     rule: chain.role
     action: command
-    target: f="C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/bcjl84vox.output
+    target: f="<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/bcjl84vox.output
     result: allowed
   - at: 2026-11-29T03:17:11Z
     attempt: 1
     hook: pre-tool
     rule: chain.role
     action: command
-    target: f="C:/Users/vcgoa/AppData/Local/Temp/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.output
+    target: f="<tmp>/claude/1bd8dec7ec8f3043/2f877bef-fdef-41b4-8fdf-d6dffedab3af/tasks/ba4rq3erw.output
     result: allowed
   - at: 2026-11-29T03:18:58Z
     attempt: 1
@@ -751,7 +751,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:23:40Z
     attempt: 1
@@ -759,7 +759,7 @@ hook_events:
     rule: chain.role
     action: command
     target: cd
-      "C:/Users/vcgoa/AppData/Local/Temp/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
+      "<tmp>/claude/f65979061a38c49f/e7adb70f-e313-4f0c-9358-948de05b84a0/scratchpad/wt-chg-000
     result: allowed
   - at: 2026-11-29T03:23:49Z
     attempt: 1
