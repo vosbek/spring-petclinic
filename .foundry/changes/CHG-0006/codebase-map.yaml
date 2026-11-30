@@ -1,0 +1,95 @@
+schema: foundry.codebase-map/v0
+change_id: CHG-0006
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+created_at: 2026-11-30T02:32:50Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0006/intent.yaml
+    revision: 1
+    sha256: 03a1528c6c8fb6ff1175adac2725dc26faba5caae34eb41d8c92d72edcacbf32
+author:
+  name: Foundry builder, for the persona Jo
+  kind: agent
+  harness: Claude Code
+snapshot:
+  commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+  methods:
+    - git
+    - search
+    - manual
+areas:
+  - id: ci
+    name: GitHub Actions workflows and repository settings files
+    paths:
+      - .github/
+    summary: "Eight files: CODEOWNERS (from CHG-0005, 2633789), dco.yml and six workflows. CODEOWNERS has a two-line comment
+      and four lines, each naming @vosbek alone: /.github/workflows/, /.github/CODEOWNERS, /.foundry/roles.yaml and
+      /.telem/scope.yaml. It has no line for .foundry/redactions/, and no wildcard line."
+    provenance: observed
+  - id: control-files
+    name: The files the Foundry job reads from the base
+    paths:
+      - .foundry/roles.yaml
+      - .telem/scope.yaml
+    summary: roles.yaml names three personas, Rosa, Jo and Pat, and nobody who may decide on a redaction; scope.yaml names
+      the behaviour paths that need a telem layer. Both are read from the base branch. There is no .foundry/redactions/
+      folder on main.
+    provenance: observed
+touches:
+  - path: .github/CODEOWNERS
+    change: modify
+    why: "One line added at the end: /.foundry/redactions/ @vosbek. The comment and the four lines above it are unchanged."
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .github/workflows/
+    change: read-only
+    why: Owned by CODEOWNERS; not changed.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .foundry/roles.yaml
+    change: read-only
+    why: Owned by CODEOWNERS; not changed. ADR-008 keeps the owner out of roles.yaml.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .telem/scope.yaml
+    change: read-only
+    why: Owned by CODEOWNERS; not changed.
+    requirements:
+      - REQ-01
+    provenance: observed
+dependents:
+  - path: "GitHub ruleset 28316352, 'Foundry: chain verify is required on main'"
+    relation: Requires code-owner review, approval of the most recent push, dismissal of stale reviews and the status check
+      foundry chain verify, with an empty bypass list, read through the API on 2026-11-30. From the merge on, a pull
+      request that adds a file under .foundry/redactions/ waits for @vosbek's review of its last push.
+    provenance: observed
+  - path: Foundry's rule redaction.go (ADR-008), at the Foundry commit of the pin move
+    relation: Reads .github/CODEOWNERS on the base and accepts a redaction's GO only from the one user it gives
+      .foundry/redactions/<CHG-nnnn>.yaml to, alone. The pin on main today, e0ddb83, has no redaction rules and does not
+      read CODEOWNERS.
+    provenance: observed
+  - path: GitHub environment production
+    relation: The deploy waits for the owner as its required reviewer, with Prevent self-review on. CODEOWNERS does not touch it.
+    provenance: observed
+existing_tests: []
+unknowns:
+  - text: Whether GitHub holds the redaction's pull request for @vosbek's review of its last push.
+    why: It is seen on the redaction's own pull request, after this change and the pin move are on main.
+coverage:
+  files_total: 10
+  files_scanned: 10
+  not_scanned: []
+decision:
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-30T02:32:51Z
+  over_sha256: 040edfa1aa49965af30613c13a1c0ab4487874af5a1508f199ccedb885c23387
+  reason: One line added to .github/CODEOWNERS; the three other protected paths are marked read-only, so the chain refuses
+    any change to them here.

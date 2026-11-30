@@ -1,0 +1,180 @@
+schema: foundry.evidence/v0
+change_id: CHG-0006
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+author:
+  name: Foundry builder, as checker Pat, from GitHub's reading of the file, an owner coverage check on the candidate's
+    tree, the reader Foundry's redaction.go uses, and the diff
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-30T02:35:50Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0006/intent.yaml
+    revision: 1
+    sha256: 03a1528c6c8fb6ff1175adac2725dc26faba5caae34eb41d8c92d72edcacbf32
+  - record: codebase-map
+    path: .foundry/changes/CHG-0006/codebase-map.yaml
+    revision: 1
+    sha256: 040edfa1aa49965af30613c13a1c0ab4487874af5a1508f199ccedb885c23387
+  - record: build-record
+    path: .foundry/changes/CHG-0006/build-record.yaml
+    revision: 1
+    sha256: 2302966029ccece51e4bf6e0d6ce140f833dd1686b4d56f96170873bf23b3765
+candidate_commit: 0734ccee0a43b113f559896906507119ca433103
+runner:
+  identity: "The builder's machine: Node v22.23.4, git 2.51.0, a fresh clone of the fork; GitHub's API read as the App
+    foundry-builder-vosbek; Foundry at the pin move's commit 2772019e826aacc98dda4d0c8c7a7f05e238030f for the reader of
+    redaction.go"
+  isolation: trusted-local
+layers:
+  - id: codeowners-errors
+    name: GitHub reads the file without errors
+    proves: 'GET /repos/vosbek/spring-petclinic/codeowners/errors at the candidate returns {"errors":[]}: every line parses,
+      the new one included, and @vosbek is an owner GitHub accepts for this repository.'
+    does_not_prove: Which files each line matches, or that GitHub holds a redaction's pull request for the owner's review.
+    stage: pull-request
+    tool: GitHub REST API
+    command: gh api "repos/vosbek/spring-petclinic/codeowners/errors?ref=0734ccee0a43b113f559896906507119ca433103", run as
+      the App
+    status: passed
+    counts:
+      errors: 0
+    requirements:
+      - AC-01
+    artifacts:
+      - path: .foundry/changes/CHG-0006/evidence/scope-and-diff.txt
+        sha256: 1498345c5134b87948ed85ba16d474ead8f760c7673d7da9da79a44bd76d5aaf
+  - id: owner-coverage
+    name: Who owns each file in the candidate's tree, and the path a redaction would add
+    proves: "Over the 224 files of the candidate's tree and .foundry/redactions/CHG-0008.yaml, the last matching line
+      winning: the file has exactly the five expected lines, each owned by @vosbek alone; each line matches at least one
+      path; the 10 paths under them are owned by @vosbek alone; the other 215 have no owner."
+    does_not_prove: GitHub's own matching. The check implements only anchored literal paths and directories, the forms the
+      file uses, and is BLOCKED (exit 2) on any other form rather than guess.
+    stage: pull-request
+    tool: codeowners-check5.mjs, the builder's script
+    command: bash co6-coverage.sh, the builder's script; its commands and outputs are in the artifact
+    status: passed
+    counts:
+      files: 224
+      protected_paths: 10
+      negative_controls: 4
+    requirements:
+      - AC-02
+    negative_control:
+      what: Four broken copies of the file, never committed. The new line left out (the file on main today), redactions
+        misspelt as redaction, and a later line giving .foundry/ to the App are each refused (exit 1). A wildcard line
+        is BLOCKED (exit 2).
+      status: failed-as-expected
+    artifacts:
+      - path: .foundry/changes/CHG-0006/evidence/owner-coverage.txt
+        sha256: e2a9e2f1900bebfdb208ade2fadf9891d589bd0d8b986dbc8cd57fdaf3da88c5
+  - id: redaction-owner
+    name: The owner redaction.go would take for a redaction record
+    proves: codeOwners from chain/redaction.ts at 2772019e826a, the reader redaction.go uses, answers @vosbek, one person,
+      for .foundry/redactions/CHG-0008.yaml on the candidate's CODEOWNERS, and nobody on main's.
+    does_not_prove: That the pin on main carries redaction.go; that is the pin move, CHG-0007. Nor anything about GitHub's review.
+    stage: pull-request
+    tool: co6-redaction-owner.mjs, the builder's script, importing Foundry's own reader
+    command: node co6-redaction-owner.mjs <Foundry at 2772019e826a> <the candidate's CODEOWNERS> <main's CODEOWNERS>
+    status: passed
+    counts:
+      cases: 7
+    requirements:
+      - AC-03
+    negative_control:
+      what: A later wildcard line naming another owner, two owners on the line, and a team give no single person; a later
+        anchored line giving .foundry/ to the App gives another owner. A later wildcard naming @vosbek still gives
+        @vosbek.
+      status: failed-as-expected
+    artifacts:
+      - path: .foundry/changes/CHG-0006/evidence/redaction-owner.txt
+        sha256: 985b9a3c71449d12af9bf73ab1e559bb4ff15ed2ed2c2e77fbb42c3dbda153a2
+  - id: diff
+    name: The diff outside .foundry/
+    proves: One line added at the end of .github/CODEOWNERS; the comment and four lines before it are the same bytes as on
+      main. Nothing under src/, no build file, Dockerfile or fly.toml, no workflow, and .foundry/roles.yaml and .telem/
+      are unchanged.
+    does_not_prove: Anything about behaviour.
+    stage: pull-request
+    tool: git
+    command: git diff 2633789 0734cce -- . ':(exclude).foundry'; git diff --quiet 2633789 0734cce -- src pom.xml
+      build.gradle Dockerfile fly.toml .github/workflows .foundry/roles.yaml .telem
+    status: passed
+    requirements:
+      - INV-01
+      - INV-02
+    artifacts:
+      - path: .foundry/changes/CHG-0006/evidence/scope-and-diff.txt
+        sha256: 1498345c5134b87948ed85ba16d474ead8f760c7673d7da9da79a44bd76d5aaf
+  - id: telem
+    name: Telem flows
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-applicable
+    reason: .telem/scope.yaml on the base lists three folders under src/. The change touches only .github/CODEOWNERS, so
+      rule evidence.telem asks for no telem layer (scope-and-diff.txt).
+  - id: compile
+    name: Compile and unit tests
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-run
+    reason: No application code changes (layer diff). The builder ran no build for this record. The fork's Maven and Gradle
+      workflows run on the pull request, and the deploy workflow runs ./mvnw -B verify before production.
+  - id: preview-smoke
+    name: Preview smoke check
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: before-release
+    status: blocked
+    reason: "The preview needs the preview app factory-petclinic-chg-0001 (destroyed after CHG-0005), a Fly deploy token in
+      the secret FLY_PREVIEW_TOKEN (deleted after CHG-0005), and curl to the preview app: Fly calls and a secret write.
+      The builder's task for this change allows network calls to GitHub only, so the step is BLOCKED, not run."
+  - id: code-owner-review
+    name: GitHub holds this change for the owner's review
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-run
+    reason: It is seen on this pull request once it is open and ready for review; the builder records it in Foundry's
+      evidence (evidence/M2/redaction/fork/).
+requirement_matrix:
+  - id: AC-01
+    layers:
+      - codeowners-errors
+    status: proven
+  - id: AC-02
+    layers:
+      - owner-coverage
+    status: proven
+  - id: AC-03
+    layers:
+      - redaction-owner
+    status: proven
+  - id: INV-01
+    layers:
+      - diff
+    status: proven
+  - id: INV-02
+    layers:
+      - diff
+    status: proven
+gaps:
+  - The preview smoke check and the rollback rehearsal are BLOCKED (Fly calls outside this task), so the change impact
+    has no GO and the Foundry job fails on it.
+  - The owner coverage check is the builder's own matcher, for the two pattern forms the file uses, not GitHub's.
+  - redaction.go is not on main until the pin move (CHG-0007) is merged.
+decision:
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-30T02:36:16Z
+  over_sha256: 31435b5a998a832b82d1613b14669e176f743e720639fcd2205d19f6a0e6b46f
+  reason: GitHub reads the file with no errors; the five lines own the ten protected paths and nothing else, and four
+    broken copies are refused; redaction.go's reader gives the redaction record to @vosbek alone; one line changes. The
+    preview is BLOCKED and recorded as such.

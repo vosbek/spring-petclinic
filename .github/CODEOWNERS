@@ -4,3 +4,4 @@
 /.github/CODEOWNERS @vosbek
 /.foundry/roles.yaml @vosbek
 /.telem/scope.yaml @vosbek
+/.foundry/redactions/ @vosbek
