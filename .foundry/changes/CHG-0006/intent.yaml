@@ -1,0 +1,71 @@
+schema: foundry.intent/v0
+change_id: CHG-0006
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+created_at: 2026-11-30T02:32:21Z
+reads: []
+author:
+  name: Foundry builder, for the persona Rosa
+  kind: agent
+  harness: Claude Code
+title: Give .foundry/redactions/ to the owner in CODEOWNERS, as its last line
+problem: "Foundry's rule redaction.go (ADR-008) accepts a GO on a redaction only from the one GitHub user that
+  .github/CODEOWNERS on the base gives .foundry/redactions/<CHG-nnnn>.yaml to, alone. Today the fork's CODEOWNERS has no
+  line for that folder, so no redaction can pass, and GitHub asks no code owner to review one. The owner accepted ADR-008
+  option A: \"A is fine\", relayed by the coordinator on 2026-11-29 (FBK-M2-11). The line the fork needs is
+  /.foundry/redactions/ @vosbek, and it must be the last line, because a later wildcard line naming other owners would
+  void it."
+sources:
+  - kind: conversation
+    ref: .foundry/changes/CHG-0006/sources/ticket.md
+    sha256: ef625301d0930e72411157f911f8b830fdfa71ffa4df22e16bc3e046894a996f
+    summary: The owner's words as relayed, the line ADR-008 asks for, and step 1 of Foundry's fork procedure for the
+      redaction.
+playback:
+  text: "One line is added at the end of .github/CODEOWNERS: /.foundry/redactions/ @vosbek. The comment and the four lines
+    already there stay as they are. Nothing else outside .foundry/ changes, and the application is the same code. From the
+    merge on, GitHub asks @vosbek to review any pull request that adds or changes a file under .foundry/redactions/, and
+    the ruleset holds its merge for that review; Foundry's redaction.go, once the pin carries it, accepts a redaction's GO
+    from vosbek alone. No redaction is made here."
+  written_by:
+    name: Foundry builder, a Claude Code session
+    kind: agent
+    harness: Claude Code
+  status: confirmed
+  confirmed_by: Rosa
+  confirmed_at: 2026-11-30T02:32:21Z
+  corrections: []
+requirements:
+  - id: REQ-01
+    text: .github/CODEOWNERS ends with the line /.foundry/redactions/ @vosbek, and its other lines are unchanged.
+    acceptance:
+      - id: AC-01
+        given: the candidate commit
+        when: GitHub reads its CODEOWNERS (GET /repos/vosbek/spring-petclinic/codeowners/errors at that commit)
+        then: GitHub reports no errors
+      - id: AC-02
+        given: every file in the candidate's tree, and the path .foundry/redactions/CHG-0008.yaml that a redaction would add
+        when: each file's owner is worked out from CODEOWNERS, the last matching line winning
+        then: the five lines are the four of CHG-0005 and the new one, each owned by @vosbek alone; every file under them is
+          owned by @vosbek alone, and every other file has none; a copy with the line missing or misspelt, or with a later
+          line giving the folder to another owner, is refused
+      - id: AC-03
+        given: the candidate's CODEOWNERS
+        when: the reader that Foundry's redaction.go uses (codeOwners in chain/redaction.ts, at the Foundry commit of the pin
+          move) asks who owns .foundry/redactions/CHG-0008.yaml
+        then: the answer is @vosbek; on main today it is nobody; and a copy with a later wildcard line, a later line naming
+          another owner, two owners or a team on the line gives no single person
+invariants:
+  - id: INV-01
+    text: The application is unchanged. Nothing outside .foundry/ changes except .github/CODEOWNERS, by one added line.
+  - id: INV-02
+    text: No workflow, no ruleset, .foundry/roles.yaml and .telem/scope.yaml are unchanged.
+non_goals:
+  - The redaction of CHG-0002's build record. It is a later change.
+  - The Foundry pin move. It is a separate change.
+  - Any change to the ruleset, the environment production, a workflow, .foundry/roles.yaml or .telem/scope.yaml.
+open_questions: []
+decision:
+  state: pending
