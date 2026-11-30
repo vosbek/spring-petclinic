@@ -51,4 +51,9 @@ limitations:
   - "No agent session: the line was changed by hand. The build record names no hook events for that reason."
   - The persona Jo is named here; the commits are authored by the App, which is the identity that acts on GitHub at M2.
 decision:
-  state: pending
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-30T02:42:28Z
+  over_sha256: 1d933bceb06ced8c072c8bf40b36bb7375d61807d0b951b8cf270d6174232b65
+  reason: One line of foundry.yml, the value of FOUNDRY_COMMIT; the candidate's diff outside .foundry/ is that line alone.
