@@ -86,4 +86,10 @@ coverage:
   files_scanned: 10
   not_scanned: []
 decision:
-  state: pending
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-30T02:32:51Z
+  over_sha256: 040edfa1aa49965af30613c13a1c0ab4487874af5a1508f199ccedb885c23387
+  reason: One line added to .github/CODEOWNERS; the three other protected paths are marked read-only, so the chain refuses
+    any change to them here.
