@@ -1,0 +1,118 @@
+# Owner coverage for CHG-0006, at 2026-11-30T02:34:56Z. Node v22.23.4, git version 2.51.0.windows.1.
+# Candidate 0734ccee0a43b113f559896906507119ca433103; 224 files in its tree (git ls-tree -r --name-only), plus .foundry/redactions/CHG-0008.yaml, the path a redaction would add. sha256 of its CODEOWNERS:
+5f43d39b6d3e9d1fd76a7693792f94f5fe36fa3979e331facb4b0be00a95cb2f .github/CODEOWNERS
+
+## The candidate's CODEOWNERS: node codeowners-check5.mjs CODEOWNERS tree.txt
+line /.github/workflows/ @vosbek: matches 6 path(s)
+line /.github/CODEOWNERS @vosbek: matches 1 path(s)
+line /.foundry/roles.yaml @vosbek: matches 1 path(s)
+line /.telem/scope.yaml @vosbek: matches 1 path(s)
+line /.foundry/redactions/ @vosbek: matches 1 path(s)
+  .foundry/roles.yaml: @vosbek
+  .github/CODEOWNERS: @vosbek
+  .github/workflows/deploy-and-test-cluster.yml: @vosbek
+  .github/workflows/deploy.yml: @vosbek
+  .github/workflows/foundry.yml: @vosbek
+  .github/workflows/gradle-build.yml: @vosbek
+  .github/workflows/maven-build.yml: @vosbek
+  .github/workflows/preview.yml: @vosbek
+  .telem/scope.yaml: @vosbek
+  .foundry/redactions/CHG-0008.yaml: @vosbek
+paths: 225; under a protected path: 10; other paths: 215
+PASS codeowners-check: 5 lines, each matching, every protected path owned by @vosbek alone, no other path owned
+# exit: 0
+
+## Negative control: the line for /.foundry/redactions/ left out (main today)
+< /.foundry/redactions/ @vosbek
+line /.github/workflows/ @vosbek: matches 6 path(s)
+line /.github/CODEOWNERS @vosbek: matches 1 path(s)
+line /.foundry/roles.yaml @vosbek: matches 1 path(s)
+line /.telem/scope.yaml @vosbek: matches 1 path(s)
+paths: 225; under a protected path: 10; other paths: 215
+FAIL (1) the lines are [/.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek], expected [/.foundry/redactions/ @vosbek; /.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek]
+FAIL (3) .foundry/redactions/CHG-0008.yaml is protected and owned by nobody
+FAIL codeowners-check: 2 finding(s)
+# exit: 1
+
+## Negative control: redactions misspelt as redaction
+< /.foundry/redactions/ @vosbek
+> /.foundry/redaction/ @vosbek
+line /.github/workflows/ @vosbek: matches 6 path(s)
+line /.github/CODEOWNERS @vosbek: matches 1 path(s)
+line /.foundry/roles.yaml @vosbek: matches 1 path(s)
+line /.telem/scope.yaml @vosbek: matches 1 path(s)
+line /.foundry/redaction/ @vosbek: matches 0 path(s)
+paths: 225; under a protected path: 10; other paths: 215
+FAIL (1) the lines are [/.foundry/redaction/ @vosbek; /.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek], expected [/.foundry/redactions/ @vosbek; /.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek]
+FAIL (2) /.foundry/redaction/ matches no path
+FAIL (3) .foundry/redactions/CHG-0008.yaml is protected and owned by nobody
+FAIL codeowners-check: 3 finding(s)
+# exit: 1
+
+## Negative control: a later line that gives .foundry/ to the App
+> /.foundry/ @foundry-builder-vosbek
+line /.github/workflows/ @vosbek: matches 6 path(s)
+line /.github/CODEOWNERS @vosbek: matches 1 path(s)
+line /.foundry/roles.yaml @vosbek: matches 1 path(s)
+line /.telem/scope.yaml @vosbek: matches 1 path(s)
+line /.foundry/redactions/ @vosbek: matches 1 path(s)
+line /.foundry/ @foundry-builder-vosbek: matches 50 path(s)
+paths: 225; under a protected path: 10; other paths: 215
+FAIL (1) the lines are [/.foundry/ @foundry-builder-vosbek; /.foundry/redactions/ @vosbek; /.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek], expected [/.foundry/redactions/ @vosbek; /.foundry/roles.yaml @vosbek; /.github/CODEOWNERS @vosbek; /.github/workflows/ @vosbek; /.telem/scope.yaml @vosbek]
+FAIL (4) .foundry/.gitattributes is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/.gitignore is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/.gitkeep is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/build-record.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/change-impact.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/codebase-map.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/evidence.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/evidence/maven-ci.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/evidence/negative-controls.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/evidence/preview-smoke.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/intent.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0001/sources/ticket.md is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/build-record.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/change-impact.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/codebase-map.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence/gradle-ci.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence/maven-ci.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence/mutation-probe.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence/pit-telem-mutations.csv is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence/pit-unit-mutations.csv is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence/preview-smoke.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence/runtime-deps.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/evidence/telem-report.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/intent.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0002/sources/ticket.md is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/build-record.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/change-impact.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/codebase-map.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/evidence.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/evidence/pin-parity.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/evidence/pin-repairs.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/evidence/preview-smoke.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/evidence/scope-and-diff.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/intent.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0004/sources/ticket.md is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/build-record.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/change-impact.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/codebase-map.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/evidence.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/evidence/owner-coverage.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/evidence/preview-smoke.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/evidence/scope-and-diff.txt is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/intent.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0005/sources/ticket.md is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0006/codebase-map.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0006/intent.yaml is not protected and owned by @foundry-builder-vosbek
+FAIL (4) .foundry/changes/CHG-0006/sources/ticket.md is not protected and owned by @foundry-builder-vosbek
+FAIL (3) .foundry/roles.yaml is protected and owned by @foundry-builder-vosbek
+FAIL (3) .foundry/redactions/CHG-0008.yaml is protected and owned by @foundry-builder-vosbek
+FAIL codeowners-check: 51 finding(s)
+# exit: 1
+
+## Negative control: a wildcard line, a form the script does not implement
+> * @vosbek
+BLOCKED codeowners-check: pattern * is a form this script does not implement
+# exit: 2

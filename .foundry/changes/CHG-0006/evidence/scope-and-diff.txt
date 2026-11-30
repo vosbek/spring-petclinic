@@ -1,0 +1,39 @@
+# Scope and diff of CHG-0006, at 2026-11-30T02:34:54Z. git version 2.51.0.windows.1.
+
+$ git diff --stat 2633789fdb9429191fed9f6d21246eea22e5c993 0734ccee0a43b113f559896906507119ca433103 -- . ":(exclude).foundry"
+ .github/CODEOWNERS | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ git diff 2633789fdb9429191fed9f6d21246eea22e5c993 0734ccee0a43b113f559896906507119ca433103 -- . ":(exclude).foundry"
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 74063ba..5418066 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -4,3 +4,4 @@
+ /.github/CODEOWNERS @vosbek
+ /.foundry/roles.yaml @vosbek
+ /.telem/scope.yaml @vosbek
++/.foundry/redactions/ @vosbek
+
+# INV-01 and INV-02: no application file, build file, workflow, roles.yaml or scope.yaml changes.
+$ git diff --quiet 2633789fdb9429191fed9f6d21246eea22e5c993 0734ccee0a43b113f559896906507119ca433103 -- src pom.xml build.gradle Dockerfile fly.toml .github/workflows .foundry/roles.yaml .telem
+# exit: 0 (0 means no difference)
+
+# The comment and four lines of CHG-0005 are unchanged: the base's file is the first lines of the candidate's, and the new line is last.
+$ cmp <(git show 2633789fdb9429191fed9f6d21246eea22e5c993:.github/CODEOWNERS) <(git show 0734ccee0a43b113f559896906507119ca433103:.github/CODEOWNERS | head -n 6)
+# exit: 0 (0 means the same bytes)
+$ git show 0734ccee0a43b113f559896906507119ca433103:.github/CODEOWNERS | tail -n 1
+/.foundry/redactions/ @vosbek
+
+# .telem/scope.yaml on the base lists three folders under src/; .github/CODEOWNERS is under none, so rule evidence.telem asks nothing of this change.
+  - src/main/java/org/springframework/samples/petclinic/owner/
+  - src/main/resources/templates/owners/
+  - src/main/resources/messages/
+
+# AC-01: GitHub's reading of CODEOWNERS, as the App foundry-builder-vosbek (Contents read).
+$ gh api "repos/vosbek/spring-petclinic/codeowners/errors?ref=0734ccee0a43b113f559896906507119ca433103"
+{"errors":[]}
+# exit: 0
+$ gh api "repos/vosbek/spring-petclinic/codeowners/errors?ref=2633789fdb9429191fed9f6d21246eea22e5c993"   (the base, for contrast)
+{"errors":[]}
+# exit: 0
