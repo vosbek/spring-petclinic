@@ -148,4 +148,11 @@ gaps:
   - Once CHG-0006 is merged, main moves, and rule chain.base asks for this change's evidence and change impact to be
     redone on the new base.
 decision:
-  state: pending
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-30T02:44:17Z
+  over_sha256: d603b382a6e259f2542bda159cbc11ffe6844d8a881e30aad4ddf83f00f7f2a8
+  reason: Pin parity holds on the fork's history with three differences, each explained; the new pin is main of
+    vosbek/foundry, contains the redaction rules, and its checks pass; one line changes. The preview is BLOCKED and
+    recorded as such.
