@@ -170,4 +170,11 @@ gaps:
   - The owner coverage check is the builder's own matcher, for the two pattern forms the file uses, not GitHub's.
   - redaction.go is not on main until the pin move (CHG-0007) is merged.
 decision:
-  state: pending
+  state: go
+  by: Pat
+  role: Releaser (persona)
+  at: 2026-11-30T02:36:16Z
+  over_sha256: 31435b5a998a832b82d1613b14669e176f743e720639fcd2205d19f6a0e6b46f
+  reason: GitHub reads the file with no errors; the five lines own the ten protected paths and nothing else, and four
+    broken copies are refused; redaction.go's reader gives the redaction record to @vosbek alone; one line changes. The
+    preview is BLOCKED and recorded as such.
