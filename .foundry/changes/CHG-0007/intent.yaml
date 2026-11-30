@@ -1,0 +1,65 @@
+schema: foundry.intent/v0
+change_id: CHG-0007
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+created_at: 2026-11-30T02:40:55Z
+reads: []
+author:
+  name: Foundry builder, for the persona Rosa
+  kind: agent
+  harness: Claude Code
+title: Move the Foundry pin of the required job to 2772019, which carries the redaction rules of ADR-008
+problem: "The fork's required job, foundry chain verify, runs Foundry at e0ddb83, which has no redaction rules: it answers
+  a change that carries only a redaction record with BLOCKED (exit 2), so CHG-0002's build record cannot be cleaned
+  through a checked change. The owner accepted ADR-008 option A: \"A is fine\", relayed by the coordinator on 2026-11-29
+  (FBK-M2-11). ADR-008 says the fork needs the Foundry pin moved to a commit with these rules. The coordinating builder
+  named 2772019e826aacc98dda4d0c8c7a7f05e238030f."
+sources:
+  - kind: conversation
+    ref: .foundry/changes/CHG-0007/sources/ticket.md
+    sha256: 177c032fc4cdb350011aac3bb0a3da2a9c8a243cc9bc47140c3d217a2c7a06de
+    summary: The owner's words as relayed, ADR-008's consequence for the fork, the commit named, and the pin-move steps of
+      spec/bootstrap.md.
+playback:
+  text: "One line changes: FOUNDRY_COMMIT in .github/workflows/foundry.yml goes from e0ddb83 to 2772019, both written in
+    full. Nothing else outside .foundry/ changes, and the application is the same code. After the merge, every pull
+    request is checked by Foundry 2772019, which adds the four redaction rules and rule intent.open-questions. Because
+    the job runs as main defines it, this pull request is itself still checked at e0ddb83; the new pin is shown on the
+    fork's own history before the merge (pin parity), and every difference is explained."
+  written_by:
+    name: Foundry builder, a Claude Code session
+    kind: agent
+    harness: Claude Code
+  status: confirmed
+  confirmed_by: Rosa
+  confirmed_at: 2026-11-30T02:40:55Z
+  corrections: []
+requirements:
+  - id: REQ-01
+    text: The required job runs Foundry at 2772019e826aacc98dda4d0c8c7a7f05e238030f, named in full.
+    acceptance:
+      - id: AC-01
+        given: "the fork's history, pull request #30 (CHG-0005, the last merged change) and pull request #28 (CHG-0003,
+          the known-bad pull request)"
+        when: foundry chain verify --require all runs at the old pin and at the new pin, each change at its own head and base
+        then: "both pins exit 0 on #30, and both exit 1 on #28 on the same rules; any other difference is explained
+          finding by finding"
+      - id: AC-02
+        given: the commit 2772019e826aacc98dda4d0c8c7a7f05e238030f
+        when: it is looked up on vosbek/foundry, and its checks are run at that commit
+        then: it is main of vosbek/foundry, it contains bbe37c0 (the redaction rules), and its package tests, type check,
+          tools tests, plan check and size check pass
+invariants:
+  - id: INV-01
+    text: The application is unchanged. Nothing outside .foundry/ changes except the one line of foundry.yml.
+  - id: INV-02
+    text: The job's other steps, its name, its triggers and its permissions are unchanged; no other workflow, no
+      CODEOWNERS line, .foundry/roles.yaml or .telem/scope.yaml changes.
+non_goals:
+  - The CODEOWNERS line for .foundry/redactions/ (CHG-0006) and the redaction itself (CHG-0008).
+  - Any change to the ruleset, the environment production, .foundry/roles.yaml or .telem/scope.yaml.
+open_questions: []
+decision:
+  state: pending
