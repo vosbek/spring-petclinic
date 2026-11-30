@@ -16,6 +16,7 @@
 package org.springframework.samples.petclinic.owner;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.Objects;
@@ -65,6 +66,28 @@ public class Pet extends NamedEntity {
 
 	public LocalDate getBirthDate() {
 		return this.birthDate;
+	}
+
+	/**
+	 * Return the pet's age in whole years, or null if the birth date is unknown.
+	 */
+	public Integer getAgeInYears() {
+		return getAgeInYears(LocalDate.now());
+	}
+
+	Integer getAgeInYears(LocalDate today) {
+		return (this.birthDate == null) ? null : Period.between(this.birthDate, today).getYears();
+	}
+
+	/**
+	 * Return the pet's age in whole months, or null if the birth date is unknown.
+	 */
+	public Integer getAgeInMonths() {
+		return getAgeInMonths(LocalDate.now());
+	}
+
+	Integer getAgeInMonths(LocalDate today) {
+		return (this.birthDate == null) ? null : (int) Period.between(this.birthDate, today).toTotalMonths();
 	}
 
 	public PetType getType() {

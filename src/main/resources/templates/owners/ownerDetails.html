@@ -52,6 +52,11 @@
           <dd th:text="${pet.name}"></dd>
           <dt th:text="#{birthDate}">Birth Date</dt>
           <dd th:text="${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}"></dd>
+          <th:block th:if="${pet.birthDate != null}">
+            <dt th:text="#{age}">Age</dt>
+            <dd th:if="${pet.ageInYears >= 1}" class="pet-age" th:text="#{ageYears(${pet.ageInYears})}"></dd>
+            <dd th:unless="${pet.ageInYears >= 1}" class="pet-age" th:text="#{ageMonths(${pet.ageInMonths})}"></dd>
+          </th:block>
           <dt th:text="#{type}">Type</dt>
           <dd th:text="${pet.type}"></dd>
         </dl>

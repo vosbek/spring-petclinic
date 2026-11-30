@@ -33,6 +33,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasItem;
@@ -293,6 +294,43 @@ class OwnerControllerTests {
 			.andExpect(model().attribute("owner",
 					hasProperty("pets", hasItem(hasProperty("visits", hasSize(greaterThan(0)))))))
 			.andExpect(view().name("owners/ownerDetails"));
+	}
+
+	private Owner georgeWithMaxBornOn(LocalDate birthDate) {
+		Owner george = george();
+		george.getPet("Max").setBirthDate(birthDate);
+		given(this.owners.findById(TEST_OWNER_ID)).willReturn(Optional.of(george));
+		return george;
+	}
+
+	// Covers C1
+	@Test
+	void showOwnerShowsPetAgeInYears() throws Exception {
+		georgeWithMaxBornOn(LocalDate.now().minusYears(3).minusMonths(2));
+		mockMvc.perform(get("/owners/{ownerId}", TEST_OWNER_ID))
+			.andExpect(status().isOk())
+			.andExpect(content().string(containsString("<dd class=\"pet-age\">3 years</dd>")));
+	}
+
+	// Covers C2
+	@Test
+	void showOwnerShowsPetAgeInMonthsWhenUnderOneYear() throws Exception {
+		georgeWithMaxBornOn(LocalDate.now().minusMonths(5));
+		mockMvc.perform(get("/owners/{ownerId}", TEST_OWNER_ID))
+			.andExpect(status().isOk())
+			.andExpect(content().string(containsString("<dd class=\"pet-age\">5 months</dd>")))
+			.andExpect(content().string(not(containsString("years</dd>"))));
+	}
+
+	// Covers C3
+	@Test
+	void showOwnerShowsNoAgeWhenPetHasNoBirthDate() throws Exception {
+		georgeWithMaxBornOn(null);
+		mockMvc.perform(get("/owners/{ownerId}", TEST_OWNER_ID))
+			.andExpect(status().isOk())
+			.andExpect(view().name("owners/ownerDetails"))
+			.andExpect(content().string(not(containsString("pet-age"))))
+			.andExpect(content().string(not(containsString("<dt>Age</dt>"))));
 	}
 
 	@Test
