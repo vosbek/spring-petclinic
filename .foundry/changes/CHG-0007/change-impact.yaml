@@ -1,0 +1,99 @@
+schema: foundry.change-impact/v0
+change_id: CHG-0007
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+author:
+  name: Foundry builder, as checker Pat, from the diff and pin parity; the preview and the rollback rehearsal are BLOCKED
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-30T02:44:30Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0007/intent.yaml
+    revision: 1
+    sha256: 3ac010e410a9253fb63da6b60eabe16a6baf7648b9adbe18fe1c4c6f514a4128
+  - record: codebase-map
+    path: .foundry/changes/CHG-0007/codebase-map.yaml
+    revision: 1
+    sha256: c260946e7f3eb004428b7d0e5b650828d29319bb8cf527a59f7794757af0ca9e
+  - record: build-record
+    path: .foundry/changes/CHG-0007/build-record.yaml
+    revision: 1
+    sha256: 1d933bceb06ced8c072c8bf40b36bb7375d61807d0b951b8cf270d6174232b65
+  - record: evidence
+    path: .foundry/changes/CHG-0007/evidence.yaml
+    revision: 1
+    sha256: d603b382a6e259f2542bda159cbc11ffe6844d8a881e30aad4ddf83f00f7f2a8
+candidate_commit: e942c97a0420f736fa1df8ed38aa4ffdf7436663
+release:
+  mechanism: "Merge to main in the fork. The workflow Deploy to Fly runs on every push to main: ./mvnw -B verify, then it
+    waits for the reviewer of the environment production, the owner, before flyctl deploy. The application is the same
+    code as 2633789, so the release changes FM_COMMIT and nothing the app does. From the merge on, every pull request's
+    Foundry job runs at 2772019."
+  target: Fly app factory-petclinic
+changes:
+  services:
+    status: none
+    checked_by: "diff: fly.toml and the Dockerfile are unchanged"
+  config:
+    status: changed
+    checked_by: "diff: one line of .github/workflows/foundry.yml, FOUNDRY_COMMIT. No app property, variable or secret changes"
+    items:
+      - what: The Foundry commit that checks every pull request
+        detail: FOUNDRY_COMMIT from e0ddb8310a67699b3b35c01828f628fff64a5d1e to 2772019e826aacc98dda4d0c8c7a7f05e238030f
+        path: .github/workflows/foundry.yml
+        reversible: true
+  migrations:
+    status: none
+    checked_by: "diff: nothing under src/ changed"
+  api_contracts:
+    status: none
+    checked_by: "diff: the job name foundry chain verify, which the ruleset requires, is unchanged; pin parity: the same
+      answers on the fork's history, the three differences explained"
+  flags:
+    status: none
+    checked_by: "search: the app has no feature flags"
+  user_visible:
+    status: none
+    checked_by: "diff: nothing under src/ changed. Not checked on a preview: the preview is BLOCKED"
+rollout:
+  - step: Deploy the base, then the candidate, to the preview app factory-petclinic-chg-0001
+    who: CI, the workflow Preview, once the preview app and its token exist again
+    check: Health UP; FM_COMMIT the candidate; the owner page the same bytes as production. BLOCKED here, not run
+  - step: Rehearse the rollback on the preview app
+    who: Foundry builder, for Pat
+    check: Base image back, health UP, time recorded. BLOCKED here, not run
+  - step: Merge after the owner's code-owner review; the owner approves the environment production
+    who: the owner
+    check: foundry chain verify passes on this pull request; health UP after the deploy; /owners/1 unchanged
+  - step: The next pull request's job log shows 2772019 in "Check out Foundry at the pinned commit"
+    who: Foundry builder, for Jo
+    check: The line recorded as the end of the move (spec/bootstrap.md, step 7)
+rollback:
+  method: A change that sets FOUNDRY_COMMIT back to e0ddb83, reviewed by the owner as code owner; redeploy the previous
+    image for the app
+  rehearsed: false
+  steps:
+    - A change foundry/CHG-nnnn whose only file outside .foundry/ is foundry.yml, FOUNDRY_COMMIT back to e0ddb83
+    - fly releases -a factory-petclinic --image, to find the image of the release before this one
+    - fly deploy -a factory-petclinic --image <that image> --env FM_COMMIT=<its commit>, run by the releaser
+  limits:
+    - Not rehearsed. The rehearsal needs the preview app and Fly calls, which this task does not allow (BLOCKED).
+    - A pin that cannot run fails every pull request, the revert included; the way out is then the owner's alone
+      (spec/bootstrap.md, "If a bad pin reaches main"). Pin parity is what makes this unlikely.
+    - None for data. This change stores nothing.
+watch:
+  - signal: Health checks
+    where: Fly, app factory-petclinic
+    expected: UP throughout the deploy
+    window: 15 minutes
+    owner: Pat
+  - signal: The first Foundry job after the merge
+    where: The next pull request's job log, step "Check out Foundry at the pinned commit"
+    expected: HEAD at 2772019, and the job's answer the same as a local run at 2772019
+    window: The next pull request
+    owner: Jo
+decision:
+  state: pending
