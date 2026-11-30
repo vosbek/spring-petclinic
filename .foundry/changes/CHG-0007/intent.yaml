@@ -11,11 +11,11 @@ author:
   kind: agent
   harness: Claude Code
 title: Move the Foundry pin of the required job to 2772019, which carries the redaction rules of ADR-008
-problem: "The fork's required job, foundry chain verify, runs Foundry at e0ddb83, which has no redaction rules: it answers
-  a change that carries only a redaction record with BLOCKED (exit 2), so CHG-0002's build record cannot be cleaned
-  through a checked change. The owner accepted ADR-008 option A: \"A is fine\", relayed by the coordinator on 2026-11-29
-  (FBK-M2-11). ADR-008 says the fork needs the Foundry pin moved to a commit with these rules. The coordinating builder
-  named 2772019e826aacc98dda4d0c8c7a7f05e238030f."
+problem: "The fork's required job, foundry chain verify, runs Foundry at e0ddb83, which has no redaction rules: it
+  answers a change that carries only a redaction record with BLOCKED (exit 2), so CHG-0002's build record cannot be
+  cleaned through a checked change. The owner accepted ADR-008 option A: \"A is fine\", relayed by the coordinator on
+  2026-11-29 (FBK-M2-11). ADR-008 says the fork needs the Foundry pin moved to a commit with these rules. The
+  coordinating builder named 2772019e826aacc98dda4d0c8c7a7f05e238030f."
 sources:
   - kind: conversation
     ref: .foundry/changes/CHG-0007/sources/ticket.md
@@ -41,25 +41,31 @@ requirements:
     text: The required job runs Foundry at 2772019e826aacc98dda4d0c8c7a7f05e238030f, named in full.
     acceptance:
       - id: AC-01
-        given: "the fork's history, pull request #30 (CHG-0005, the last merged change) and pull request #28 (CHG-0003,
-          the known-bad pull request)"
+        given: "the fork's history, pull request #30 (CHG-0005, the last merged change) and pull request #28 (CHG-0003, the
+          known-bad pull request)"
         when: foundry chain verify --require all runs at the old pin and at the new pin, each change at its own head and base
-        then: "both pins exit 0 on #30, and both exit 1 on #28 on the same rules; any other difference is explained
-          finding by finding"
+        then: "both pins exit 0 on #30, and both exit 1 on #28 on the same rules; any other difference is explained finding by
+          finding"
       - id: AC-02
         given: the commit 2772019e826aacc98dda4d0c8c7a7f05e238030f
         when: it is looked up on vosbek/foundry, and its checks are run at that commit
-        then: it is main of vosbek/foundry, it contains bbe37c0 (the redaction rules), and its package tests, type check,
-          tools tests, plan check and size check pass
+        then: it is main of vosbek/foundry, it contains bbe37c0 (the redaction rules), and its package tests, type check, tools
+          tests, plan check and size check pass
 invariants:
   - id: INV-01
     text: The application is unchanged. Nothing outside .foundry/ changes except the one line of foundry.yml.
   - id: INV-02
-    text: The job's other steps, its name, its triggers and its permissions are unchanged; no other workflow, no
-      CODEOWNERS line, .foundry/roles.yaml or .telem/scope.yaml changes.
+    text: The job's other steps, its name, its triggers and its permissions are unchanged; no other workflow, no CODEOWNERS
+      line, .foundry/roles.yaml or .telem/scope.yaml changes.
 non_goals:
   - The CODEOWNERS line for .foundry/redactions/ (CHG-0006) and the redaction itself (CHG-0008).
   - Any change to the ruleset, the environment production, .foundry/roles.yaml or .telem/scope.yaml.
 open_questions: []
 decision:
-  state: pending
+  state: go
+  by: Rosa
+  role: Requester (persona)
+  at: 2026-11-30T02:41:37Z
+  over_sha256: 3ac010e410a9253fb63da6b60eabe16a6baf7648b9adbe18fe1c4c6f514a4128
+  reason: The owner accepted ADR-008 option A, which needs the pin at a commit with the redaction rules; the playback
+    names the one line, the commit in full, and says this pull request is still checked at the old pin.
