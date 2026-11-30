@@ -1,0 +1,46 @@
+$ git merge-base --is-ancestor bbe37c0 2772019e826aacc98dda4d0c8c7a7f05e238030f   (in a clone of vosbek/foundry)
+# exit: 0 (0 means bbe37c0, the redaction rules, is in the new pin)
+
+# Checks at Foundry 2772019e826aacc98dda4d0c8c7a7f05e238030f, the commit the coordinating builder sent (2772019), which git ls-remote shows as main of vosbek/foundry; it contains bbe37c0. 2026-11-30T02:30:59Z. Node v22.23.4, git version 2.51.0.windows.1.
+# node_modules: a junction to the main checkout's install, whose package-lock.json has the same sha256 as this commit's (cf21e0fcfee7; yaml 2.9.1, ajv 8.20.0). No npm install was run.
+$ cd packages/foundry && node --test "test/*.test.ts"   (summary lines)
+# tests 197
+# pass 197
+# fail 0
+# cancelled 0
+# skipped 0
+# exit: 0
+
+$ cd packages/foundry && npx tsc --noEmit -p .
+# exit: 0
+
+$ cd packages/foundry && node --test test/redaction.test.ts   (each test)
+ok 1 - foundry redact replaces the matches on their lines only, writes the redaction record, and prints no replaced text
+ok 2 - the owner's GO, recorded by decide outside an agent session, passes; the target change's chain holds through old to new
+ok 3 - redaction.go: no GO is refused when all is required, and passes as far as it goes
+ok 4 - redaction.go: a GO from the builder's role, another role, the builder, its App or a persona is refused
+ok 5 - redaction.go: a GO stands only where CODEOWNERS on the base gives the redaction record to that person alone
+ok 6 - redaction.lines: a listed line the pattern does not match is refused, even with the digests made to fit
+ok 7 - redaction.lines: an extra changed line, and an added line, are refused
+ok 8 - redaction.digest: a wrong old digest, and a wrong new digest, are refused
+ok 9 - redaction.digest: a redaction that keeps to its lines but breaks the target change's chain is refused
+ok 10 - redaction.target: a redaction of a record in the change itself is refused, by the command and by the rule
+ok 11 - redaction.lines: a pattern that matches nothing is refused, by the command and by the rule
+ok 12 - oracle.read-only and scope.map-paths: a redaction change edits its record and its target, and nothing else
+ok 13 - the redaction example validates, and a redaction with no line is refused by the schema
+# exit: 0
+
+$ cd tools && node --test   (summary lines)
+# tests 59
+# pass 59
+# fail 0
+# exit: 0
+
+$ node tools/check-plan.mjs
+markdown files 59, directive blocks 365; rungs 9, checks 63; scenarios 29, required topics 20, fixtures present 24, to record 3; current rung M2 (in progress); feedback entries 32; telem seed files 29
+PASS check-plan: no problems
+# exit: 0
+
+$ node tools/size.mjs --rung M2   (the total line)
+PASS size: within the cap
+# exit: 0

@@ -1,0 +1,151 @@
+schema: foundry.evidence/v0
+change_id: CHG-0007
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+author:
+  name: Foundry builder, as checker Pat, from pin parity on the fork's history, the checks at the new pin, and the diff
+  kind: agent
+  harness: Claude Code
+created_at: 2026-11-30T02:43:30Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0007/intent.yaml
+    revision: 1
+    sha256: 3ac010e410a9253fb63da6b60eabe16a6baf7648b9adbe18fe1c4c6f514a4128
+  - record: codebase-map
+    path: .foundry/changes/CHG-0007/codebase-map.yaml
+    revision: 1
+    sha256: c260946e7f3eb004428b7d0e5b650828d29319bb8cf527a59f7794757af0ca9e
+  - record: build-record
+    path: .foundry/changes/CHG-0007/build-record.yaml
+    revision: 1
+    sha256: 1d933bceb06ced8c072c8bf40b36bb7375d61807d0b951b8cf270d6174232b65
+candidate_commit: e942c97a0420f736fa1df8ed38aa4ffdf7436663
+runner:
+  identity: "The builder's machine: Node v22.23.4, git 2.51.0, a fresh clone of the fork; two clones of vosbek/foundry, at
+    e0ddb83 and 2772019, with the same node_modules (the same package-lock.json)"
+  isolation: trusted-local
+layers:
+  - id: pin-parity
+    name: The old and the new pin on the fork's own history
+    proves: "foundry chain verify --require all, each change at its own head and base: the last merged change, #30 CHG-0005,
+      passes at both pins (exit 0); the known-bad #28 CHG-0003 fails at both on the same three rules (exit 1). #29
+      CHG-0004 and #27 CHG-0002 pass at both (exit 0); the open #32 CHG-0006 fails at both (exit 1, change impact). The
+      differences, explained in the artifact: the closing lines (intent.open-questions is now checked and finds nothing
+      here; record.base-revision is applied by the intent edit commands), and the redaction #33 CHG-0008, BLOCKED at the
+      old pin and FAIL on redaction.go at the new one, which is the point of the move."
+    does_not_prove: How the new pin behaves on GitHub's runner. The first pull request after the merge shows that.
+    stage: pull-request
+    tool: foundry chain verify at both pins
+    command: bash pin-parity.sh, the builder's script; its commands and outputs are in the artifact
+    status: passed
+    counts:
+      cases: 6
+      pins: 2
+      differences: 3
+    requirements:
+      - AC-01
+    negative_control:
+      what: "The known-bad pull request #28 fails at both pins on the same rules, and the redaction with no GO fails at the
+        new pin on redaction.go."
+      status: failed-as-expected
+    artifacts:
+      - path: .foundry/changes/CHG-0007/evidence/pin-parity.txt
+        sha256: 17527fd07cce02844c5053ef0141376a1f3c3ff33e957ab3b312e480c34e79e9
+  - id: pin-checks
+    name: The new pin's own checks
+    proves: "2772019e826aacc98dda4d0c8c7a7f05e238030f is main of vosbek/foundry (git ls-remote) and contains bbe37c0, the
+      redaction rules. At that commit: package tests 197 of 197, the type check, tools tests 59 of 59, the plan check
+      and the size check pass, each exit 0; the 13 redaction tests are listed."
+    does_not_prove: That the tests are sufficient. They are the builder's own tests.
+    stage: pull-request
+    tool: node --test, tsc, tools/check-plan.mjs, tools/size.mjs
+    command: node --test "test/*.test.ts"; npx tsc --noEmit -p .; cd tools && node --test; node tools/check-plan.mjs; node
+      tools/size.mjs --rung M2
+    status: passed
+    counts:
+      package_tests: 197
+      tools_tests: 59
+    requirements:
+      - AC-02
+    artifacts:
+      - path: .foundry/changes/CHG-0007/evidence/pin-checks.txt
+        sha256: c086f5d8ead592bc7fc459c62b23b1d2436e894b096b2b09e9202f39e1bd1dac
+      - path: .foundry/changes/CHG-0007/evidence/scope-and-diff.txt
+        sha256: d3a400f5c80425f031a79b9d2c8e8df523300b47c800e0b2b7396614cf4fd81a
+  - id: diff
+    name: The diff outside .foundry/
+    proves: One line of .github/workflows/foundry.yml, the value of FOUNDRY_COMMIT, from e0ddb83 to 2772019, both in full.
+      No other workflow, nothing under src/, no build file, Dockerfile or fly.toml; CODEOWNERS, .foundry/roles.yaml and
+      .telem/ are unchanged.
+    does_not_prove: Anything about behaviour.
+    stage: pull-request
+    tool: git
+    command: git diff 2633789 e942c97 -- . ':(exclude).foundry'
+    status: passed
+    requirements:
+      - INV-01
+      - INV-02
+    artifacts:
+      - path: .foundry/changes/CHG-0007/evidence/scope-and-diff.txt
+        sha256: d3a400f5c80425f031a79b9d2c8e8df523300b47c800e0b2b7396614cf4fd81a
+  - id: telem
+    name: Telem flows
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-applicable
+    reason: .telem/scope.yaml on the base lists three folders under src/. The change touches only
+      .github/workflows/foundry.yml, so rule evidence.telem asks for no telem layer.
+  - id: compile
+    name: Compile and unit tests
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: pull-request
+    status: not-run
+    reason: No application code changes (layer diff). The fork's Maven and Gradle workflows run on the pull request, and the
+      deploy workflow runs ./mvnw -B verify before production.
+  - id: preview-smoke
+    name: Preview smoke check
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: before-release
+    status: blocked
+    reason: "The preview needs the preview app factory-petclinic-chg-0001 (destroyed after CHG-0005), a Fly deploy token in
+      the secret FLY_PREVIEW_TOKEN (deleted after CHG-0005), and curl to the preview app: Fly calls and a secret write.
+      The builder's task for this change allows network calls to GitHub only, so the step is BLOCKED, not run."
+  - id: github-run
+    name: The new pin's first run on GitHub
+    proves: Nothing here.
+    does_not_prove: Anything.
+    stage: after-merge
+    status: not-run
+    reason: The job runs as main defines it, so this pull request is checked at e0ddb83. The first pull request after the
+      merge shows 2772019 in its step "Check out Foundry at the pinned commit" (spec/bootstrap.md, step 7).
+requirement_matrix:
+  - id: AC-01
+    layers:
+      - pin-parity
+    status: proven
+  - id: AC-02
+    layers:
+      - pin-checks
+    status: proven
+  - id: INV-01
+    layers:
+      - diff
+    status: proven
+  - id: INV-02
+    layers:
+      - diff
+    status: proven
+gaps:
+  - The preview smoke check and the rollback rehearsal are BLOCKED (Fly calls outside this task), so the change impact
+    has no GO and the Foundry job fails on it.
+  - The new pin has not run on GitHub's runner; the first pull request after the merge is its first run.
+  - Once CHG-0006 is merged, main moves, and rule chain.base asks for this change's evidence and change impact to be
+    redone on the new base.
+decision:
+  state: pending
