@@ -1,0 +1,92 @@
+schema: foundry.codebase-map/v0
+change_id: CHG-0007
+revision: 1
+repo:
+  name: spring-petclinic
+  base_commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+created_at: 2026-11-30T02:42:10Z
+reads:
+  - record: intent
+    path: .foundry/changes/CHG-0007/intent.yaml
+    revision: 1
+    sha256: 3ac010e410a9253fb63da6b60eabe16a6baf7648b9adbe18fe1c4c6f514a4128
+author:
+  name: Foundry builder, for the persona Jo
+  kind: agent
+  harness: Claude Code
+snapshot:
+  commit: 2633789fdb9429191fed9f6d21246eea22e5c993
+  methods:
+    - git
+    - search
+    - manual
+areas:
+  - id: ci
+    name: GitHub Actions workflows and repository settings files
+    paths:
+      - .github/
+    summary: "Eight files: CODEOWNERS, dco.yml and six workflows. foundry.yml is the required job, foundry chain verify, on
+      pull_request_target, so the job a pull request gets is the one on main. Its env FOUNDRY_COMMIT names the Foundry
+      commit it checks out, e0ddb8310a67699b3b35c01828f628fff64a5d1e today."
+    provenance: observed
+  - id: control-files
+    name: The files the Foundry job reads from the base
+    paths:
+      - .foundry/roles.yaml
+      - .telem/scope.yaml
+      - .github/CODEOWNERS
+    summary: roles.yaml and scope.yaml are read by every pin; at the new pin rule redaction.go also reads CODEOWNERS on the
+      base, and only for a change that carries a redaction record.
+    provenance: observed
+touches:
+  - path: .github/workflows/foundry.yml
+    change: modify
+    why: The value of FOUNDRY_COMMIT, from e0ddb8310a67699b3b35c01828f628fff64a5d1e to
+      2772019e826aacc98dda4d0c8c7a7f05e238030f. No other line.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .github/CODEOWNERS
+    change: read-only
+    why: Read by redaction.go at the new pin; not changed here (its new line is CHG-0006).
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .foundry/roles.yaml
+    change: read-only
+    why: Read from the base at both pins; not changed.
+    requirements:
+      - REQ-01
+    provenance: observed
+  - path: .telem/scope.yaml
+    change: read-only
+    why: Read from the base at both pins; not changed.
+    requirements:
+      - REQ-01
+    provenance: observed
+dependents:
+  - path: "GitHub ruleset 28316352, 'Foundry: chain verify is required on main'"
+    relation: Requires the status check named "foundry chain verify", which is the job's name, and code-owner review of a
+      change to .github/workflows/. The name is unchanged.
+    provenance: observed
+  - path: The step "Install Foundry's pinned packages"
+    relation: Runs npm ci --omit=dev in packages/foundry at the pinned commit. The package-lock.json of both pins has the
+      same sha256 (cf21e0fcfee7), so the install is the same.
+    provenance: observed
+existing_tests: []
+unknowns:
+  - text: Whether the new pin behaves the same on GitHub's runner as on the builder's machine before the first pull request
+      after the merge.
+    why: The job runs as main defines it, so this pull request is checked at the old pin. The new pin is run locally on the
+      fork's own history; the first pull request after the merge is its first run on GitHub.
+coverage:
+  files_total: 10
+  files_scanned: 10
+  not_scanned: []
+decision:
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-30T02:42:15Z
+  over_sha256: c260946e7f3eb004428b7d0e5b650828d29319bb8cf527a59f7794757af0ca9e
+  reason: One line of foundry.yml, the pinned commit; the three files the job reads from the base are marked read-only.

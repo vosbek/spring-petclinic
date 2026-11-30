@@ -1,0 +1,89 @@
+# Pin parity for CHG-0007, at 2026-11-30T02:42:47Z. Node v22.23.4, git version 2.51.0.windows.1.
+# Old pin e0ddb8310a67699b3b35c01828f628fff64a5d1e (FOUNDRY_COMMIT on main), new pin 2772019e826aacc98dda4d0c8c7a7f05e238030f. Each is a clone of vosbek/foundry at that commit, line endings as
+# committed; node_modules is the same install for both (the two package-lock.json files have the same sha256, cf21e0fcfee7).
+# Command, run in the target: node <foundry>/packages/foundry/src/cli.ts chain verify --change <id> --base <base> --require all
+
+## (a) pull request #30, CHG-0005, the last merged change, as it was merged, Foundry at the old pin e0ddb83. Target at 2a864467a89801651b2672f69d2fa1412133f371, base 9b6c20ff6295141152543115dd7dd1d7996cbabd
+PASS chain verify: CHG-0005, 5 records, 5 decisions (5 by a persona), candidate b4d0363d4b6a
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 0
+
+## (a) pull request #30, CHG-0005, the last merged change, as it was merged, Foundry at the new pin 2772019. Target at 2a864467a89801651b2672f69d2fa1412133f371, base 9b6c20ff6295141152543115dd7dd1d7996cbabd
+PASS chain verify: CHG-0005, 5 records, 5 decisions (5 by a persona), candidate b4d0363d4b6a
+not checked at this rung: evidence.layers, map.snapshot, impact.invariant
+checked when an intent is edited, not here: record.base-revision
+# exit: 0
+
+## (b) pull request #28, CHG-0003, the known-bad pull request of M1-T3, Foundry at the old pin e0ddb83. Target at f639cb3b9fe6e57c6120056e3faa5cc7f4bd8d39, base fe844276e88dab5112cd2257bb0c670da55b4f55
+FAIL  chain.present  change-impact  is missing
+FAIL  chain.decision-current  evidence  has no GO decision
+FAIL  evidence.telem  evidence  src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java is behaviour under .telem/scope.yaml, and the evidence has no telem layer
+FAIL chain verify: CHG-0003, 4 records, 3 decisions (3 by a persona), candidate c8d266a96aa4, 3 problem(s)
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 1
+
+## (b) pull request #28, CHG-0003, the known-bad pull request of M1-T3, Foundry at the new pin 2772019. Target at f639cb3b9fe6e57c6120056e3faa5cc7f4bd8d39, base fe844276e88dab5112cd2257bb0c670da55b4f55
+FAIL  chain.present  change-impact  is missing
+FAIL  chain.decision-current  evidence  has no GO decision
+FAIL  evidence.telem  evidence  src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java is behaviour under .telem/scope.yaml, and the evidence has no telem layer
+FAIL chain verify: CHG-0003, 4 records, 3 decisions (3 by a persona), candidate c8d266a96aa4, 3 problem(s)
+not checked at this rung: evidence.layers, map.snapshot, impact.invariant
+checked when an intent is edited, not here: record.base-revision
+# exit: 1
+
+## (c) pull request #29, CHG-0004, the last pin move, as it was merged, Foundry at the old pin e0ddb83. Target at 4ee58d742cea2d511fecdb8a2721cac7981a4407, base fe844276e88dab5112cd2257bb0c670da55b4f55
+PASS chain verify: CHG-0004, 5 records, 5 decisions (5 by a persona), candidate d2af18d0e06d
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 0
+
+## (c) pull request #29, CHG-0004, the last pin move, as it was merged, Foundry at the new pin 2772019. Target at 4ee58d742cea2d511fecdb8a2721cac7981a4407, base fe844276e88dab5112cd2257bb0c670da55b4f55
+PASS chain verify: CHG-0004, 5 records, 5 decisions (5 by a persona), candidate d2af18d0e06d
+not checked at this rung: evidence.layers, map.snapshot, impact.invariant
+checked when an intent is edited, not here: record.base-revision
+# exit: 0
+
+## (d) pull request #27, CHG-0002, the change whose build record is to be redacted, as it was merged, Foundry at the old pin e0ddb83. Target at 2f2dac42107e2d0333237ca85ca21706771dfc9c, base 91f728bfeb9908174ab31d676c12d02049897025
+PASS chain verify: CHG-0002, 5 records, 5 decisions (5 by a persona), candidate 1a9c58601a06
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 0
+
+## (d) pull request #27, CHG-0002, the change whose build record is to be redacted, as it was merged, Foundry at the new pin 2772019. Target at 2f2dac42107e2d0333237ca85ca21706771dfc9c, base 91f728bfeb9908174ab31d676c12d02049897025
+PASS chain verify: CHG-0002, 5 records, 5 decisions (5 by a persona), candidate 1a9c58601a06
+not checked at this rung: evidence.layers, map.snapshot, impact.invariant
+checked when an intent is edited, not here: record.base-revision
+# exit: 0
+
+## (e) pull request #32, CHG-0006, open, against main, Foundry at the old pin e0ddb83. Target at 1aa58eaa2af69627ef575bdb05b65b7825fdd67e, base 2633789fdb9429191fed9f6d21246eea22e5c993
+FAIL  chain.decision-current  change-impact  has no GO decision
+FAIL chain verify: CHG-0006, 5 records, 4 decisions (4 by a persona), candidate 0734ccee0a43, 1 problem(s)
+not checked at this rung: evidence.layers, intent.open-questions, record.base-revision, map.snapshot, impact.invariant
+# exit: 1
+
+## (e) pull request #32, CHG-0006, open, against main, Foundry at the new pin 2772019. Target at 1aa58eaa2af69627ef575bdb05b65b7825fdd67e, base 2633789fdb9429191fed9f6d21246eea22e5c993
+FAIL  chain.decision-current  change-impact  has no GO decision
+FAIL chain verify: CHG-0006, 5 records, 4 decisions (4 by a persona), candidate 0734ccee0a43, 1 problem(s)
+not checked at this rung: evidence.layers, map.snapshot, impact.invariant
+checked when an intent is edited, not here: record.base-revision
+# exit: 1
+
+## (f) pull request #33, CHG-0008, the redaction, open, against main, Foundry at the old pin e0ddb83. Target at e2353ec6f06aee738bf2710afa02075bb18033b0, base 2633789fdb9429191fed9f6d21246eea22e5c993
+BLOCKED chain verify: no records for CHG-0008 under .foundry/changes/CHG-0008
+# exit: 2
+
+## (f) pull request #33, CHG-0008, the redaction, open, against main, Foundry at the new pin 2772019. Target at e2353ec6f06aee738bf2710afa02075bb18033b0, base 2633789fdb9429191fed9f6d21246eea22e5c993
+FAIL  redaction.go  redaction  has no GO decision
+FAIL chain verify: CHG-0008, a redaction of CHG-0002 build-record on 45 line(s), no GO, 1 problem(s)
+not checked at this rung: evidence.layers, map.snapshot, impact.invariant
+checked when an intent is edited, not here: record.base-revision
+# exit: 1
+
+# Findings, the builder's reading of the runs above, one by one.
+# 1. (a) to (e): the same exit code and the same FAIL lines at both pins. (a) CHG-0005, (c) CHG-0004 and (d) CHG-0002 pass
+#    at both (exit 0); (b) CHG-0003 fails at both on chain.present, chain.decision-current and evidence.telem (exit 1);
+#    (e) CHG-0006 fails at both on chain.decision-current, change impact (exit 1).
+# 2. The closing lines differ in every case. At the new pin intent.open-questions is no longer listed as not checked: it
+#    is a rule from Foundry 1c98faf (a GO on intent while a required question is open). None of these intents has an
+#    open required question, so it finds nothing. record.base-revision moves to "checked when an intent is edited, not
+#    here": it is applied by the intent edit commands (98910b7), not by chain verify. Neither changes an answer.
+# 3. (f) CHG-0008, the redaction: BLOCKED (exit 2) at the old pin, "no records", because e0ddb83 knows only the five
+#    records; FAIL (exit 1) on redaction.go, "has no GO decision", at the new pin. This is the difference the move is for.
