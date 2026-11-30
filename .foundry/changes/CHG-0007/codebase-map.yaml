@@ -84,4 +84,9 @@ coverage:
   files_scanned: 10
   not_scanned: []
 decision:
-  state: pending
+  state: go
+  by: Jo
+  role: Engineer (persona)
+  at: 2026-11-30T02:42:15Z
+  over_sha256: c260946e7f3eb004428b7d0e5b650828d29319bb8cf527a59f7794757af0ca9e
+  reason: One line of foundry.yml, the pinned commit; the three files the job reads from the base are marked read-only.
