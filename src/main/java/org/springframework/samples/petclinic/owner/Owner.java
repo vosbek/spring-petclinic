@@ -15,6 +15,7 @@
  */
 package org.springframework.samples.petclinic.owner;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -154,6 +155,25 @@ public class Owner extends Person {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * Return the date of this owner's most recent visit that has already taken place,
+	 * worked out from the visits of all their pets. Upcoming visits are not counted.
+	 * @return the date of the last visit, or null if the owner has never visited
+	 */
+	public LocalDate getLastVisitDate() {
+		LocalDate today = LocalDate.now();
+		LocalDate last = null;
+		for (Pet pet : getPets()) {
+			for (Visit visit : pet.getVisits()) {
+				LocalDate date = visit.getDate();
+				if (date != null && !date.isAfter(today) && (last == null || date.isAfter(last))) {
+					last = date;
+				}
+			}
+		}
+		return last;
 	}
 
 	@Override
