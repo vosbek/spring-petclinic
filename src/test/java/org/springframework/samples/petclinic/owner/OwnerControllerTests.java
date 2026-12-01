@@ -33,6 +33,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasItem;
@@ -176,6 +177,41 @@ class OwnerControllerTests {
 		Page<Owner> tasks = new PageImpl<>(List.of(george(), new Owner()));
 		when(this.owners.findByLastNameStartingWith(anyString(), any(Pageable.class))).thenReturn(tasks);
 		mockMvc.perform(get("/owners?page=1")).andExpect(status().isOk()).andExpect(view().name("owners/ownersList"));
+	}
+
+	// Covers C1, C2, C3
+	@Test
+	void processFindFormShowsNumberOfPetsAndLastVisit() throws Exception {
+		Owner george = george();
+		Pet max = george.getPet("Max");
+		Visit older = new Visit();
+		older.setDate(LocalDate.of(2024, 2, 3));
+		max.addVisit(older);
+		Visit latest = new Visit();
+		latest.setDate(LocalDate.of(2025, 4, 5));
+		max.addVisit(latest);
+		Pet lucy = new Pet();
+		lucy.setName("Lucy");
+		lucy.setId(2);
+		george.addPet(lucy);
+
+		Owner betty = new Owner();
+		betty.setId(2);
+		betty.setFirstName("Betty");
+		betty.setLastName("Davis");
+
+		Page<Owner> page = new PageImpl<>(List.of(george, betty));
+		when(this.owners.findByLastNameStartingWith(anyString(), any(Pageable.class))).thenReturn(page);
+
+		mockMvc.perform(get("/owners?page=1"))
+			.andExpect(status().isOk())
+			.andExpect(view().name("owners/ownersList"))
+			.andExpect(content().string(containsString("<th style=\"width: 120px\">Number of Pets</th>")))
+			.andExpect(content().string(containsString("<th style=\"width: 120px\">Last Visit</th>")))
+			.andExpect(content().string(containsString("<td class=\"pet-count\" >2</td>")))
+			.andExpect(content().string(containsString("<td class=\"last-visit\" >2025-04-05</td>")))
+			.andExpect(content().string(containsString("<td class=\"pet-count\" >0</td>")))
+			.andExpect(content().string(containsString("<td class=\"last-visit\" >No visits yet</td>")));
 	}
 
 	@Test

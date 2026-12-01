@@ -15,9 +15,12 @@
  */
 package org.springframework.samples.petclinic.owner;
 
+import java.time.LocalDate;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OwnerTests {
@@ -46,6 +49,42 @@ class OwnerTests {
 		owner.addPet(pet);
 
 		assertEquals(1, owner.getPets().size());
+	}
+
+	// Covers C2, C3
+	@Test
+	void lastVisitDateIsWorkedOutFromAllPetsPastVisits() {
+		Owner owner = new Owner();
+		Pet cat = new Pet();
+		cat.setId(1);
+		cat.addVisit(visitOn(LocalDate.of(2024, 3, 1)));
+		Pet dog = new Pet();
+		dog.setId(2);
+		dog.addVisit(visitOn(LocalDate.of(2025, 6, 15)));
+		dog.addVisit(visitOn(LocalDate.of(2023, 1, 10)));
+		dog.addVisit(visitOn(LocalDate.now().plusDays(7)));
+		owner.addPet(cat);
+		owner.addPet(dog);
+
+		assertEquals(LocalDate.of(2025, 6, 15), owner.getLastVisitDate());
+	}
+
+	// Covers C2, C3
+	@Test
+	void lastVisitDateIsNullWhenOwnerHasNeverVisited() {
+		Owner owner = new Owner();
+		Pet pet = new Pet();
+		pet.setId(1);
+		owner.addPet(pet);
+
+		assertNull(owner.getLastVisitDate());
+		assertNull(new Owner().getLastVisitDate());
+	}
+
+	private static Visit visitOn(LocalDate date) {
+		Visit visit = new Visit();
+		visit.setDate(date);
+		return visit;
 	}
 
 }

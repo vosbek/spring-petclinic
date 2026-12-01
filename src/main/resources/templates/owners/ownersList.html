@@ -14,6 +14,8 @@
         <th th:text="#{city}">City</th>
         <th th:text="#{telephone}" style="width: 120px">Telephone</th>
         <th th:text="#{pets}">Pets</th>
+        <th th:text="#{numberOfPets}" style="width: 120px">Number of Pets</th>
+        <th th:text="#{lastVisit}" style="width: 120px">Last Visit</th>
       </tr>
     </thead>
     <tbody>
@@ -25,6 +27,8 @@
         <td th:text="${owner.city}" />
         <td th:text="${owner.telephone}" />
         <td><span th:text="${#strings.listJoin(owner.pets, ', ')}" /></td>
+        <td class="pet-count" th:text="${owner.pets.size()}" />
+        <td class="last-visit" th:text="${owner.lastVisitDate != null} ? ${#temporals.format(owner.lastVisitDate, 'yyyy-MM-dd')} : #{noVisitsYet}" />
       </tr>
     </tbody>
   </table>
